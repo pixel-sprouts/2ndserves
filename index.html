@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2ndServes</title>
+  <meta name="description" content="2ndServes — TODO: one-sentence description of your project and its SDG.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">2nd<span>Serves</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="#try-it">Try it</a>
+      <a href="about-ai.html">How we use AI</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO: what problem does 2ndServes solve? -->
+    <section class="hero">
+      <p class="sdg-badge">UN SDG ?? — TODO: your goal's name</p>
+      <h1>TODO: Your big headline</h1>
+      <p class="lead">TODO: One or two sentences explaining the problem and how 2ndServes helps.</p>
+      <a class="button" href="#try-it">Try it now</a>
+    </section>
+
+    <!-- WHY IT MATTERS: a few facts about your SDG (cite your sources!) -->
+    <section class="facts">
+      <h2>Why it matters</h2>
+      <div class="cards">
+        <article class="card"><h3>Fact 1</h3><p>TODO</p></article>
+        <article class="card"><h3>Fact 2</h3><p>TODO</p></article>
+        <article class="card"><h3>Fact 3</h3><p>TODO</p></article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE FEATURE: this is where your main idea lives -->
+    <section id="try-it" class="try-it">
+      <h2>Try it</h2>
+      <p>TODO: Describe what the visitor can do here.</p>
+
+      <form id="ai-form" class="ai-form">
+        <label for="ai-input">TODO: What should the visitor type?</label>
+        <input id="ai-input" name="ai-input" type="text" placeholder="e.g. leftover rice, 2 eggs" required>
+        <button class="button" type="submit">Ask</button>
+      </form>
+
+      <div id="ai-output" class="ai-output" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made by TODO for CodeFest 2026 · <a href="about-ai.html">How AI was used</a></p>
+  </footer>
+
+  <script src="js/ai-fallback.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
