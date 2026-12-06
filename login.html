@@ -23,25 +23,55 @@
 
   <main>
     <section class="auth">
-      <h1 class="page-title title-orange"><span class="page-emoji" aria-hidden="true">👋</span> Who's using 2ndServes?</h1>
+      <h1 class="page-title title-orange"><span class="page-emoji" aria-hidden="true">👋</span> Welcome to 2ndServes</h1>
 
       <div class="auth-box">
         <div class="tabs" role="tablist" aria-label="Log in or sign up">
-          <button class="tab active" role="tab" aria-selected="true" aria-controls="login-panel" id="tab-login">Log in</button>
+          <button class="tab active" role="tab" aria-selected="true" aria-controls="login-form" id="tab-login">Log in</button>
           <button class="tab" role="tab" aria-selected="false" aria-controls="signup-form" id="tab-signup">Sign up</button>
         </div>
 
-        <!-- LOG IN: pick an account on this device (filled in by js/login.js) -->
-        <div id="login-panel" role="tabpanel" aria-labelledby="tab-login">
-          <div class="account-groups"></div>
-        </div>
+        <!-- LOG IN -->
+        <form id="login-form" class="app-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <label>User ID
+            <input name="loginId" type="text" required maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. foodhero">
+          </label>
+          <label>Password
+            <input name="password" type="password" required maxlength="30" autocomplete="current-password">
+          </label>
+          <label class="check">
+            <input class="show-password" type="checkbox"> 👀 Show password
+          </label>
+
+          <p class="form-error" role="alert"></p>
+          <button class="button" type="submit">Log in</button>
+
+          <details class="demo-accounts">
+            <summary>🧪 Trying the demo? Use a test account</summary>
+            <p class="muted">Click one to fill in its user ID and password.</p>
+            <div class="demo-account-list"></div>
+          </details>
+        </form>
 
         <!-- SIGN UP -->
         <form id="signup-form" class="app-form" role="tabpanel" aria-labelledby="tab-signup" novalidate hidden>
-          <label>Nickname
-            <input name="nickname" type="text" required maxlength="30" autocomplete="off" placeholder="e.g. FoodHero">
+          <label>User ID
+            <input name="loginId" type="text" required maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. foodhero">
           </label>
-          <p class="field-help">🙈 Please use a nickname, not your real name. Shops see it when you collect food.</p>
+          <p class="field-help">3 to 20 small letters or numbers. You type it to log in.</p>
+
+          <label>Password
+            <input name="password" type="password" required minlength="6" maxlength="30" autocomplete="new-password">
+          </label>
+          <p class="field-help">At least 6 letters or numbers. ⚠️ This is a practice login, so <strong>don't use a real password</strong>.</p>
+          <label class="check">
+            <input class="show-password" type="checkbox"> 👀 Show password
+          </label>
+
+          <label>Nickname <span class="muted">(optional)</span>
+            <input name="nickname" type="text" maxlength="30" autocomplete="off" placeholder="e.g. FoodHero">
+          </label>
+          <p class="field-help">🙈 Not your real name! Shops see it when you collect food. If you leave it empty, we use your user ID.</p>
 
           <label class="check">
             <input name="isShop" type="checkbox"> 🏪 I work at a shop and have an invite code
@@ -55,7 +85,7 @@
         </form>
       </div>
 
-      <p class="demo-note">🔒 Accounts are only saved in this browser. No email or password is needed, and nothing is sent anywhere.</p>
+      <p class="demo-note">🔒 This is a practice login for the demo. Accounts are only saved in this browser and nothing is sent anywhere. No email or real name needed.</p>
     </section>
   </main>
 

@@ -1501,59 +1501,45 @@ a.basket-button { text-decoration: none; }
   user-select: all;
 }
 
-/* ----- Header: "Switch" account link ----- */
-.switch-link { font-size: 0.85rem; color: var(--muted) !important; }
-.switch-link:hover { color: var(--pink) !important; }
+/* ----- Header: guest label ----- */
+.guest-label { font-weight: 600; }
 
-/* ----- Log in: pick your account ----- */
-.account-groups { display: grid; gap: 6px; margin: 8px 0 4px; }
-.account-group-title {
-  margin: 12px 0 4px;
-  font-weight: 700;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-.account-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
-.account-button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border: 2px solid var(--border);
+/* ----- Home: guest or logged in ----- */
+.home-status { margin: 16px 0 0; font-size: 0.95rem; color: var(--muted); }
+.home-status a { font-weight: 700; }
+
+/* ----- Log in: already logged in ----- */
+.already-in { margin: 0 0 4px; font-size: 0.9rem; }
+
+/* ----- Log in: test accounts ----- */
+.demo-accounts {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 2px dashed var(--border);
   border-radius: var(--radius);
+}
+.demo-accounts summary { cursor: pointer; font-weight: 700; }
+.demo-accounts p { margin: 8px 0; font-size: 0.85rem; }
+.demo-account-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.demo-account {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
   background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  transition: border-color 0.2s;
 }
-.account-button:hover,
-.account-button:focus-visible {
-  border-color: var(--brand);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-}
-.account-button.is-me { border-color: var(--brand); background: rgba(47, 143, 91, 0.08); }
-.account-button small { color: var(--muted); font-weight: 400; }
-.account-avatar {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-  font-weight: 800;
-}
-.account-list .account-button:nth-child(3n + 2) .account-avatar { background: var(--pink); }
-.account-list .account-button:nth-child(3n) .account-avatar { background: var(--sky); }
-@media (prefers-reduced-motion: reduce) {
-  .account-button { transition: none; }
-  .account-button:hover { transform: none; }
-}
+.demo-account:hover,
+.demo-account:focus-visible { border-color: var(--brand); }
+.demo-account-role { font-size: 0.75rem; color: var(--muted); }
+.demo-account-name { font-weight: 700; }
+.demo-account code { font-size: 0.8rem; color: var(--brand-dark); }
+@media (prefers-reduced-motion: reduce) { .demo-account { transition: none; } }
 
 /* ----- Buttons waiting for a second click ----- */
 .confirming { color: var(--pink) !important; font-weight: 700; }

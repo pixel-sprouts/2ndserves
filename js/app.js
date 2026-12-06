@@ -228,7 +228,11 @@ function drawAccountLinks() {
 
   const me = Store.me();
   if (!me) {
-    area.innerHTML = `<a class="login-link" href="login.html" ${currentPage === "login.html" ? `aria-current="page"` : ""}>Log in</a>`;
+    // Guest: anyone can look around; logging in is only needed to reserve or sell
+    area.innerHTML = `
+      <span class="hello guest-label">👀 Guest</span>
+      <a class="login-link" href="login.html" ${currentPage === "login.html" ? `aria-current="page"` : ""}>Log in</a>
+    `;
     return;
   }
 
@@ -236,12 +240,31 @@ function drawAccountLinks() {
   area.innerHTML = `
     <a href="${link.href}" ${currentPage === link.href ? `aria-current="page"` : ""}>${link.label}</a>
     <span class="hello">Hi, ${escapeHTML(me.nickname)}</span>
-    <a class="switch-link" href="login.html">Switch</a>
     <button class="link-button logout-button" type="button">Log out</button>
   `;
   area.querySelector(".logout-button").addEventListener("click", () => {
     Store.logOut();
     location.href = "index.html";
+  });
+}
+
+// ===== Change password (My impact and My shop pages) =====
+function setUpPasswordForm() {
+  const form = document.querySelector(".password-form");
+  if (!form) return;
+  const error = form.querySelector(".form-error");
+  form.addEventListener("input", () => { error.textContent = ""; });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    error.textContent = "";
+    try {
+      Store.changePassword(form.elements.oldPassword.value, form.elements.newPassword.value);
+    } catch (problem) {
+      error.textContent = "⚠️ " + problem.message;
+      return;
+    }
+    form.reset();
+    showToast("🔑 Password changed!");
   });
 }
 
@@ -457,5 +480,6 @@ function showToast(message) {
 setUpMenu();
 drawKeepExploring();
 drawAccountLinks();
+setUpPasswordForm();
 Store.onChange(drawAccountLinks); // another tab changed a nickname, etc.
 watchReveal(document.querySelectorAll(".reveal"));

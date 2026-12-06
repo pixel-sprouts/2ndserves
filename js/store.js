@@ -4,6 +4,11 @@
 //   shops, invites, users, products (food) and reservations.
 // Nothing is sent over the internet, so the site works offline too.
 //
+// Logging in uses a user ID and a password. This is a PRETEND login for the
+// demo: the password is scrambled before it is saved, but because everything
+// stays in this browser it is not really safe. Never use a real password here.
+// A real app would check passwords on a server.
+//
 // Which account is logged in is remembered per browser tab (sessionStorage),
 // so you can be a buyer in one tab and a shop in another during a demo.
 //
@@ -16,7 +21,7 @@
 const Store = (() => {
   const DATA_KEY = "2ndserves-data";
   const USER_KEY = "2ndserves-current-user";
-  const VERSION = 1; // change this to start everyone again from the demo data
+  const VERSION = 2; // change this to start everyone again from the demo data
 
   // ----- Small helpers -----
   function newId() {
@@ -31,12 +36,42 @@ const Store = (() => {
     return code;
   }
 
+  // Scrambles a password so it isn't saved as plain text (cyrb53 hash).
+  // Fine for a pretend login, NOT strong enough for a real one.
+  function scramble(text) {
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  }
+
+  // The same password gives a different scramble for each user ID
+  function passwordHash(loginId, password) {
+    return scramble(`2ndserves:${loginId}:${password}`);
+  }
+
   function stop(message) {
     throw new Error(message);
   }
 
   const copy = (thing) => JSON.parse(JSON.stringify(thing));
   const now = () => new Date().toISOString();
+
+  // ----- The pretend accounts (used by the demo data below) -----
+  // Demo passwords are shown on the log-in page on purpose: anyone may try them.
+  const DEMO_ACCOUNTS = [
+    { id: "user-admin", loginId: "admin",      password: "admin123", nickname: "2ndServes Team", role: "admin",  shopId: null },
+    { id: "user-baker", loginId: "bakertan",   password: "baker123", nickname: "Baker Tan",      role: "seller", shopId: "shop-sunrise" },
+    { id: "user-fresh", loginId: "freshmei",   password: "fresh123", nickname: "FreshMart Mei",  role: "seller", shopId: "shop-fresh" },
+    { id: "user-hero",  loginId: "foodhero",   password: "hero123",  nickname: "FoodHero",       role: "buyer",  shopId: null },
+    { id: "user-leaf",  loginId: "greenleaf",  password: "leaf123",  nickname: "GreenLeaf",      role: "buyer",  shopId: null },
+    { id: "user-snack", loginId: "snacksaver", password: "snack123", nickname: "SnackSaver",     role: "buyer",  shopId: null },
+  ];
 
   // ----- Loading and saving -----
   let data = load();
@@ -90,8 +125,15 @@ const Store = (() => {
     return data.users.find((user) => user.id === id) || null;
   }
 
+  // A user without the scrambled password (pages never need it)
+  function safeUser(user) {
+    if (!user) return null;
+    const { passwordHash: _hidden, ...rest } = user;
+    return copy(rest);
+  }
+
   function me() {
-    return currentUserId ? copy(findUser(currentUserId)) : null;
+    return currentUserId ? safeUser(findUser(currentUserId)) : null;
   }
 
   function needLogin() {
@@ -121,17 +163,42 @@ const Store = (() => {
   }
 
   // ----- Accounts -----
-  function users() {
-    return copy(data.users);
+  function cleanLoginId(loginId) {
+    return String(loginId || "").trim().toLowerCase();
   }
 
-  function logIn(userId) {
-    if (!findUser(userId)) stop("That account isn't on this device.");
-    rememberUser(userId);
+  function findByLoginId(loginId) {
+    const id = cleanLoginId(loginId);
+    return data.users.find((user) => user.loginId === id) || null;
+  }
+
+  function logIn(loginId, password) {
+    const user = findByLoginId(loginId);
+    // Same message for a wrong ID and a wrong password, so nobody can guess which IDs exist
+    if (!user || user.passwordHash !== passwordHash(user.loginId, String(password || ""))) {
+      stop("Wrong user ID or password. Please try again.");
+    }
+    rememberUser(user.id);
+    return me();
   }
 
   function logOut() {
     rememberUser(null);
+  }
+
+  function checkLoginId(loginId) {
+    const id = cleanLoginId(loginId);
+    if (!id) stop("Please choose a user ID.");
+    if (!/^[a-z0-9_-]{3,20}$/.test(id)) stop("Your user ID needs 3 to 20 letters or numbers (no spaces).");
+    if (findByLoginId(id)) stop("That user ID is taken. Try another one!");
+    return id;
+  }
+
+  function checkPassword(password) {
+    const text = String(password || "");
+    if (text.length < 6) stop("Your password needs at least 6 letters or numbers.");
+    if (text.length > 30) stop("Your password can be up to 30 letters.");
+    return text;
   }
 
   function cleanNickname(nickname) {
@@ -150,18 +217,44 @@ const Store = (() => {
     return data.invites.find((invite) => invite.code === clean && !invite.usedBy) || null;
   }
 
-  // New account: a buyer, or a seller if a good invite code is given
-  function signUp(nickname, inviteCode) {
-    const name = cleanNickname(nickname);
-    if (nicknameTaken(name)) stop("Someone on this device already uses that nickname. Try another one!");
+  // New account: a buyer, or a seller if a good invite code is given.
+  // The nickname is what shops see; if it's left empty, the user ID is used.
+  function signUp({ loginId, password, nickname, inviteCode }) {
+    const id = checkLoginId(loginId);
+    const pass = checkPassword(password);
+    let name = cleanNickname(nickname || id);
+    if (nicknameTaken(name)) {
+      if (nickname) stop("Someone already uses that nickname. Try another one!");
+      let n = 2;
+      while (nicknameTaken(`${id}${n}`)) n++;
+      name = `${id}${n}`;
+    }
     if (inviteCode && !findInvite(inviteCode)) stop("That invite code is not right, or it was already used.");
 
-    const user = { id: newId(), nickname: name, role: "buyer", shopId: null, createdAt: now() };
+    const user = {
+      id: newId(), loginId: id, passwordHash: passwordHash(id, pass),
+      nickname: name, role: "buyer", shopId: null, createdAt: now(),
+    };
     data.users.push(user);
     save();
     rememberUser(user.id);
     if (inviteCode) redeemInvite(inviteCode);
     return me();
+  }
+
+  // Change your password (you must know the old one)
+  function changePassword(oldPassword, newPassword) {
+    const user = needLogin();
+    if (user.passwordHash !== passwordHash(user.loginId, String(oldPassword || ""))) {
+      stop("Your old password is not right.");
+    }
+    user.passwordHash = passwordHash(user.loginId, checkPassword(newPassword));
+    save();
+  }
+
+  // The pretend accounts, so visitors and judges can try every kind of user
+  function demoAccounts() {
+    return copy(DEMO_ACCOUNTS);
   }
 
   // A logged-in user types the invite code from an admin and becomes that shop's seller
@@ -381,7 +474,7 @@ const Store = (() => {
   function adminView() {
     needAdmin();
     return {
-      users: newestFirst(copy(data.users)),
+      users: newestFirst(data.users.map(safeUser)),
       invites: copy(data.invites.filter((invite) => !invite.usedBy)),
     };
   }
@@ -447,14 +540,10 @@ const Store = (() => {
       { id: "shop-bamboo",  name: "Golden Bamboo Dim Sum", area: "Jurong East", category: "hawker" },
     ];
 
-    const users = [
-      { id: "user-admin",  nickname: "2ndServes Team", role: "admin",  shopId: null },
-      { id: "user-baker",  nickname: "Baker Tan",      role: "seller", shopId: "shop-sunrise" },
-      { id: "user-fresh",  nickname: "FreshMart Mei",  role: "seller", shopId: "shop-fresh" },
-      { id: "user-hero",   nickname: "FoodHero",       role: "buyer",  shopId: null },
-      { id: "user-leaf",   nickname: "GreenLeaf",      role: "buyer",  shopId: null },
-      { id: "user-snack",  nickname: "SnackSaver",     role: "buyer",  shopId: null },
-    ];
+    const users = DEMO_ACCOUNTS.map(({ password, ...user }) => ({
+      ...user,
+      passwordHash: passwordHash(user.loginId, password),
+    }));
 
     //  [shop, id, name, emoji, kind, price, salePrice, from, to, quantity, weightKg]
     const foodRows = [
@@ -525,7 +614,7 @@ const Store = (() => {
   }
 
   return {
-    onChange, me, users, logIn, logOut, signUp, redeemInvite, changeNickname,
+    onChange, me, logIn, logOut, signUp, redeemInvite, changeNickname, changePassword, demoAccounts,
     listedFood, myShopFood, addFood, changeFood, deleteFood,
     reserve, updateReservation, myReservations, shopReservations,
     communityStats, leaderboard, myShop,

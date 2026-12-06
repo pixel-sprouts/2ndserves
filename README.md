@@ -27,7 +27,7 @@ Theme: UN Sustainable Development Goals x Generative AI (SDG 12.3: halve food wa
 Change tiers and numbers in `js/config.js`.
 
 Everything is saved **in the browser** (localStorage), so the site works offline, needs no accounts on other websites, and has no keys. Each browser has its own copy of the data. The rules for who can do what are in `js/store.js`.
-Accounts are just nicknames (no emails or passwords), so it is a demo, not a real shop system.
+Logging in uses a user ID and password, but it is a **pretend login** for the demo: passwords are scrambled before they are saved, yet everything stays in the browser, so it is not really safe. A real app would check passwords on a server. Visitors start as a **guest** and can look around; they log in to reserve or sell food.
 
 ## What's in this folder
 
@@ -65,18 +65,20 @@ python3 scripts/serve.py
 
 ## Demo accounts
 
-Open **Log in** and pick an account (no password):
+Open **Log in** and type a user ID and password. The same list is on the log-in page under **"Trying the demo?"**: click one to fill in the form.
 
-| Account | Role |
-|---|---|
-| 2ndServes Team | 🛠️ Admin |
-| Baker Tan | 🏪 Seller at Sunrise Bakery |
-| FreshMart Mei | 🏪 Seller at FreshMart |
-| FoodHero, GreenLeaf, SnackSaver | 🙋 Buyers |
+| Account | User ID | Password | Role |
+|---|---|---|---|
+| 2ndServes Team | `admin` | `admin123` | 🛠️ Admin |
+| Baker Tan | `bakertan` | `baker123` | 🏪 Seller at Sunrise Bakery |
+| FreshMart Mei | `freshmei` | `fresh123` | 🏪 Seller at FreshMart |
+| FoodHero | `foodhero` | `hero123` | 🙋 Buyer |
+| GreenLeaf | `greenleaf` | `leaf123` | 🙋 Buyer |
+| SnackSaver | `snacksaver` | `snack123` | 🙋 Buyer |
 
 Invite codes for new shop accounts: `LIMS2026` (Uncle Lim's Kitchen), `BAMBOO26` (Golden Bamboo Dim Sum), `SUNRISE2` (Sunrise Bakery). Each works once.
 
-Tip for the demo: open two tabs, log in as a buyer in one and a seller in the other. A reservation shows up in the shop tab straight away.
+Tip for the demo: open two tabs, log in as a buyer in one and a seller in the other (each tab remembers its own login). A reservation shows up in the shop tab straight away.
 
 To start again: log in as **2ndServes Team** → Admin → **Reset the demo data**.
 

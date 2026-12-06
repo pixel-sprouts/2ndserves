@@ -38,6 +38,7 @@
     peopleTable.innerHTML = users.map((user) => `
       <tr>
         <td>${escapeHTML(user.nickname)}${user.id === Store.me().id ? ` <span class="muted">(you)</span>` : ""}</td>
+        <td><code>${escapeHTML(user.loginId)}</code></td>
         <td>${ROLE_NAMES[user.role]}</td>
         <td>${user.shopId ? escapeHTML(shopNames[user.shopId] || "") : ""}</td>
         <td>${new Date(user.createdAt).toLocaleDateString()}</td>

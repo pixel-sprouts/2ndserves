@@ -91,6 +91,22 @@
         </label>
         <button class="button" type="submit">Save</button>
       </form>
+      <p class="muted">Your user ID: <strong class="my-login-id"></strong></p>
+    </section>
+
+    <!-- PASSWORD -->
+    <section class="panel">
+      <h2>🔑 My password</h2>
+      <form class="app-form password-form" novalidate>
+        <label>Old password
+          <input name="oldPassword" type="password" required maxlength="30" autocomplete="current-password">
+        </label>
+        <label>New password
+          <input name="newPassword" type="password" required minlength="6" maxlength="30" autocomplete="new-password">
+        </label>
+        <p class="form-error" role="alert"></p>
+        <button class="button" type="submit">Change password</button>
+      </form>
     </section>
   </main>
 

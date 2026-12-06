@@ -97,6 +97,7 @@
 
   // ===== Nickname =====
   nicknameForm.elements.nickname.value = Store.me().nickname;
+  document.querySelector(".my-login-id").textContent = Store.me().loginId;
   nicknameForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const saved = tryAction(() => {

@@ -37,18 +37,26 @@ Why do shops need an invite code? So nobody can pretend to be a shop. The team c
 
 ## 4. Logging in
 
-Click **Log in**. You'll see a list of accounts. Just click one, no password needed.
+When you open 2ndServes, you are a **guest** 👀. Guests can look at everything: tonight's food, Leftover Chef, the top shops. To reserve or sell food, you need to log in.
 
-These example accounts are already there:
+Click **Log in** and type your **user ID** and **password**.
 
-| Account | Who it is |
-|---|---|
-| **2ndServes Team** | 🛠️ Admin |
-| **Baker Tan** | 🏪 Sunrise Bakery |
-| **FreshMart Mei** | 🏪 FreshMart |
-| **FoodHero**, **GreenLeaf**, **SnackSaver** | 🙋 Buyers |
+These test accounts are already there:
 
-To change account, click **Switch** at the top of the page.
+| Account | User ID | Password | Role |
+|---|---|---|---|
+| 2ndServes Team | `admin` | `admin123` | 🛠️ Admin |
+| Baker Tan | `bakertan` | `baker123` | 🏪 Seller at Sunrise Bakery |
+| FreshMart Mei | `freshmei` | `fresh123` | 🏪 Seller at FreshMart |
+| FoodHero | `foodhero` | `hero123` | 🙋 Buyer |
+| GreenLeaf | `greenleaf` | `leaf123` | 🙋 Buyer |
+| SnackSaver | `snacksaver` | `snack123` | 🙋 Buyer |
+
+You don't have to remember them! On the log-in page, open **🧪 Trying the demo? Use a test account** and click one. It fills in the user ID and password for you. Then press **Log in**.
+
+To change account, click **Log out**, then log in as someone else.
+
+⚠️ This is a **practice login**. The passwords are saved in the browser, which is not really safe, so never use a real password here. A real app would check passwords on a server.
 
 ---
 
@@ -56,7 +64,7 @@ To change account, click **Switch** at the top of the page.
 
 ### 🙋 As a buyer
 
-1. Click **Log in → Sign up** and type a nickname (not your real name!).
+1. Click **Log in → Sign up**. Choose a **user ID** and a **password** (at least 6 letters or numbers). You can also choose a nickname, which shops see (not your real name!).
 2. Go to **Tonight's food** and click **Reserve** on something.
 3. Open **My impact**. You can see:
    - your **pickup code** (show it at the shop)
@@ -107,10 +115,15 @@ This means:
 - ✅ There are **no secret keys** in the code, which the CodeFest rules ask for.
 - ✅ It's **private**: nothing is sent anywhere.
 - ⚠️ Each computer has its **own** data. Accounts made on your Mac don't appear on another computer.
+- ⚠️ The login is **pretend**: the passwords are in the browser too, so it isn't really safe.
 
 If a judge asks *"How would this work with real shops?"*, you can say:
 
 > "For the competition, everything is saved in the browser so it works offline. For real shops, we would move the data to an online database so everyone shares it. I already have a plan for that in `notes/future-database-supabase.sql`."
+
+And if they ask *"Is the password safe?"*:
+
+> "No, it's a practice login for the demo. A real app would check passwords on a server and never keep them in the browser. That's also in my plan for the real database."
 
 ---
 
@@ -125,8 +138,9 @@ If a judge asks *"How would this work with real shops?"*, you can say:
 
 1. **Home page**: tell the story and show "Together so far".
 2. Open **two browser tabs** side by side:
-   - Tab 1: log in as **FoodHero** (buyer)
-   - Tab 2: log in as **Baker Tan** (shop) and open **My shop**
+   - Tab 1: log in as **FoodHero** (`foodhero` / `hero123`)
+   - Tab 2: log in as **Baker Tan** (`bakertan` / `baker123`) and open **My shop**
+   - Each tab remembers its own login.
 3. In tab 1, reserve croissants. 👀 **They appear in the shop tab straight away!**
 4. In tab 2, click **✓ Collected**. Tab 1's **My impact** shows more food saved and more CO₂ kept out of the air.
 5. Show **Leftover Chef** with the reserved food.
