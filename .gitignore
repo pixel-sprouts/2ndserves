@@ -1,5 +1,21 @@
-.DS_Store
+# Secrets: never commit API keys (CodeFest rule)
 .env
+.env.*
 *.key
 secrets*
+config.local.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies / build
+node_modules/
 dist/
+
+# Submission files and hand-over ZIPs (made separately, not part of the site)
+*.zip
+legacy/
+__MACOSX/

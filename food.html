@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tonight's food · 2ndServes</title>
+  <meta name="description" content="Reserve good leftover food from local shops at a lower price.">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Tells the CSS that JavaScript is on, so scroll animations can start hidden -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">2nd<span>Serves</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="food.html" aria-current="page">Tonight's food</a>
+      <a href="chef.html">Leftover Chef</a>
+      <a href="shops.html">For shops</a>
+      <a href="about-ai.html">How we use AI</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TONIGHT'S FOOD — the cards are made by js/main.js from js/food-data.js -->
+    <section id="food" class="food">
+      <h1 class="page-title title-orange"><span class="page-emoji" aria-hidden="true">🛍️</span> Tonight's food</h1>
+      <p class="muted reveal">Good food from local shops, at a lower price. Collect it before they close!</p>
+
+      <div class="filters reveal" role="group" aria-label="Filter by shop type">
+        <!-- The "All" button is here; the others are added from CATEGORIES -->
+        <button class="filter active" data-category="all" aria-pressed="true">All</button>
+      </div>
+
+      <div id="food-grid" class="food-grid"></div>
+
+      <p class="demo-note">🧪 Demo: these shops and prices are pretend, to show how 2ndServes works.</p>
+    </section>
+
+    <!-- YOUR IMPACT — numbers are filled in by js/main.js -->
+    <section id="impact" class="impact">
+      <h2 class="reveal">Your impact</h2>
+      <p class="muted reveal">Every reservation saves good food from the bin. Watch your impact grow!</p>
+
+      <div class="stats">
+        <div class="stat reveal">
+          <p class="stat-emoji" aria-hidden="true">🍱</p>
+          <p class="stat-number" data-stat="items">0</p>
+          <p class="stat-label">items rescued</p>
+        </div>
+        <div class="stat reveal">
+          <p class="stat-emoji" aria-hidden="true">⚖️</p>
+          <p class="stat-number" data-stat="kg" data-decimals="1" data-suffix=" kg">0 kg</p>
+          <p class="stat-label">food saved from the bin</p>
+        </div>
+        <div class="stat reveal">
+          <p class="stat-emoji" aria-hidden="true">🌏</p>
+          <p class="stat-number" data-stat="co2" data-decimals="1" data-suffix=" kg">0 kg</p>
+          <p class="stat-label">CO₂ kept out of the air*</p>
+        </div>
+        <div class="stat reveal">
+          <p class="stat-emoji" aria-hidden="true">💰</p>
+          <p class="stat-number" data-stat="money" data-decimals="2" data-prefix="S$">S$0.00</p>
+          <p class="stat-label">money you saved</p>
+        </div>
+      </div>
+
+      <div class="meal-progress reveal">
+        <p class="meal-text">Reserve 5 items and we donate a free meal to a family in need.</p>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="Progress to the next free meal">
+          <div class="progress-fill"></div>
+        </div>
+        <p class="meal-count">🍽️ Free meals you helped donate: <strong data-stat="meals">0</strong></p>
+      </div>
+
+      <p class="demo-note">* An estimate: about 2.5 kg of CO₂ for every 1 kg of food that isn't wasted.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made by Emma for CodeFest 2026 · <a href="about-ai.html">How we used AI</a></p>
+  </footer>
+
+  <!-- The basket (My reservations) and pop-up messages are added by js/main.js -->
+  <script src="js/food-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

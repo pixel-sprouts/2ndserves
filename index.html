@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2ndServes</title>
-  <meta name="description" content="2ndServes — TODO: one-sentence description of your project and its SDG.">
+  <title>2ndServes · Good food. Less waste.</title>
+  <meta name="description" content="2ndServes lets restaurants and supermarkets sell their leftover food at a lower price instead of throwing it away.">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Tells the CSS that JavaScript is on, so scroll animations can start hidden -->
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <header class="site-header">
@@ -13,50 +15,143 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav">
       <a href="index.html" aria-current="page">Home</a>
-      <a href="#try-it">Try it</a>
+      <a href="food.html">Tonight's food</a>
+      <a href="chef.html">Leftover Chef</a>
+      <a href="shops.html">For shops</a>
       <a href="about-ai.html">How we use AI</a>
     </nav>
   </header>
 
   <main>
-    <!-- HERO: what problem does 2ndServes solve? -->
+    <!-- HERO -->
     <section class="hero">
-      <p class="sdg-badge">UN SDG ?? — TODO: your goal's name</p>
-      <h1>TODO: Your big headline</h1>
-      <p class="lead">TODO: One or two sentences explaining the problem and how 2ndServes helps.</p>
-      <a class="button" href="#try-it">Try it now</a>
-    </section>
+      <!-- Floating food, like the fruits around the poster's edges -->
+      <div class="floaters" aria-hidden="true">
+        <span class="float f1">🍊</span>
+        <span class="float f2">🥐</span>
+        <span class="float f3">🥕</span>
+        <span class="float f4">🍌</span>
+        <span class="float f5">🍓</span>
+        <span class="float f6">🥑</span>
+      </div>
 
-    <!-- WHY IT MATTERS: a few facts about your SDG (cite your sources!) -->
-    <section class="facts">
-      <h2>Why it matters</h2>
-      <div class="cards">
-        <article class="card"><h3>Fact 1</h3><p>TODO</p></article>
-        <article class="card"><h3>Fact 2</h3><p>TODO</p></article>
-        <article class="card"><h3>Fact 3</h3><p>TODO</p></article>
+      <div class="hero-content">
+        <p class="sdg-badge">UN SDG 12 · Responsible Consumption and Production</p>
+        <h1>Good food. Less waste.<br><span class="highlight">A brighter tomorrow.</span></h1>
+        <p class="lead">
+          2ndServes lets restaurants and supermarkets sell their leftover food
+          at a lower price, instead of throwing it away.
+        </p>
+        <a class="button" href="food.html">See tonight's food <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
 
-    <!-- INTERACTIVE FEATURE: this is where your main idea lives -->
-    <section id="try-it" class="try-it">
-      <h2>Try it</h2>
-      <p>TODO: Describe what the visitor can do here.</p>
+    <!-- THE PROBLEM / OUR SOLUTION / OUR PROMISE -->
+    <section class="why">
+      <h2 class="reveal">Why it matters</h2>
+      <div class="cards">
+        <article class="card card-problem reveal">
+          <p class="card-emoji" aria-hidden="true">🗑️</p>
+          <h3>The problem</h3>
+          <p>
+            Many restaurants and supermarkets throw away good food at the end
+            of the day, while some families in our community struggle to
+            afford meals.
+          </p>
+        </article>
+        <article class="card card-solution reveal">
+          <p class="card-emoji" aria-hidden="true">📱</p>
+          <h3>Our solution</h3>
+          <p>
+            An easy way for shops to sell their leftover food at a lower price,
+            from bakery items to ready meals and fresh food.
+          </p>
+        </article>
+        <article class="card card-promise reveal">
+          <p class="card-emoji" aria-hidden="true">🍽️</p>
+          <h3>Our promise</h3>
+          <p>
+            We use part of every order to provide free meals for families in need.
+          </p>
+        </article>
+      </div>
+    </section>
 
-      <form id="ai-form" class="ai-form">
-        <label for="ai-input">TODO: What should the visitor type?</label>
-        <input id="ai-input" name="ai-input" type="text" placeholder="e.g. leftover rice, 2 eggs" required>
-        <button class="button" type="submit">Ask</button>
-      </form>
+    <!-- HOW IT WORKS (like the arrows on the poster) -->
+    <section class="how">
+      <h2 class="reveal">How it works</h2>
+      <ol class="steps">
+        <li class="step reveal">
+          <p class="step-emoji" aria-hidden="true">🏪</p>
+          <h3>Shops list leftovers</h3>
+          <p>At the end of the day, shops add the good food they have left.</p>
+        </li>
+        <li class="step reveal">
+          <p class="step-emoji" aria-hidden="true">🛍️</p>
+          <h3>You reserve it</h3>
+          <p>Pick a meal at a lower price and collect it from the store.</p>
+        </li>
+        <li class="step reveal">
+          <p class="step-emoji" aria-hidden="true">😊</p>
+          <h3>Everyone wins</h3>
+          <p>Less waste, happier people, and a cleaner planet.</p>
+        </li>
+      </ol>
+    </section>
 
-      <div id="ai-output" class="ai-output" aria-live="polite"></div>
+    <!-- WHO IT'S FOR -->
+    <section class="for-who">
+      <h2 class="reveal">Who it's for</h2>
+      <ul class="pills">
+        <li class="reveal">🎒 Students looking for affordable meals</li>
+        <li class="reveal">👨‍👩‍👧 Families who want to save money</li>
+        <li class="reveal">🌏 People who care about the environment</li>
+      </ul>
+    </section>
+
+    <!-- EXPLORE: big buttons to the other pages -->
+    <section class="explore">
+      <h2 class="reveal">What would you like to do?</h2>
+      <div class="explore-grid count-4">
+        <a class="explore-card explore-food reveal" href="food.html">
+          <span class="explore-emoji" aria-hidden="true">🛍️</span>
+          <span class="explore-title">Tonight's food</span>
+          <span class="explore-text">Reserve good food at a lower price</span>
+          <span class="explore-go" aria-hidden="true">→</span>
+        </a>
+        <a class="explore-card explore-chef reveal" href="chef.html">
+          <span class="explore-emoji" aria-hidden="true">👩‍🍳</span>
+          <span class="explore-title">Leftover Chef</span>
+          <span class="explore-text">Get recipe ideas for your food</span>
+          <span class="explore-go" aria-hidden="true">→</span>
+        </a>
+        <a class="explore-card explore-shops reveal" href="shops.html">
+          <span class="explore-emoji" aria-hidden="true">🏪</span>
+          <span class="explore-title">For shops</span>
+          <span class="explore-text">List your leftover food</span>
+          <span class="explore-go" aria-hidden="true">→</span>
+        </a>
+        <a class="explore-card explore-ai reveal" href="about-ai.html">
+          <span class="explore-emoji" aria-hidden="true">🤖</span>
+          <span class="explore-title">How we use AI</span>
+          <span class="explore-text">See how AI helped, and its limits</span>
+          <span class="explore-go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="banner reveal">
+      <p><span class="globe" aria-hidden="true">🌏</span> Together, we can give food a second serve.</p>
+      <button class="button share-button banner-share">📣 Tell a friend</button>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Made by TODO for CodeFest 2026 · <a href="about-ai.html">How AI was used</a></p>
+    <p>Made by Emma for CodeFest 2026 · <a href="about-ai.html">How we used AI</a></p>
   </footer>
 
-  <script src="js/ai-fallback.js"></script>
+  <!-- The basket (My reservations) and pop-up messages are added by js/main.js -->
+  <script src="js/food-data.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

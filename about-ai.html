@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How We Use AI · 2ndServes</title>
+  <title>How we use AI · 2ndServes</title>
+  <meta name="description" content="How AI was used to make 2ndServes, its limits, and how we use it responsibly.">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Tells the CSS that JavaScript is on, so scroll animations can start hidden -->
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <header class="site-header">
@@ -12,38 +15,101 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav">
       <a href="index.html">Home</a>
-      <a href="index.html#try-it">Try it</a>
+      <a href="food.html">Tonight's food</a>
+      <a href="chef.html">Leftover Chef</a>
+      <a href="shops.html">For shops</a>
       <a href="about-ai.html" aria-current="page">How we use AI</a>
     </nav>
   </header>
 
-  <main class="prose">
-    <!-- CodeFest requires the site to explain AI use, its limits, and ethics.
-         Write these sections in your own words. -->
-    <h1>How we use AI</h1>
+  <main class="ai-page">
+    <!--
+      CodeFest asks the site to explain: how AI was used, its limits, and ethics.
+      The facts about how the site works are filled in already.
+      The yellow ✏️ boxes are for YOU to write in your own words.
+      Delete each ✏️ box once you've written your part.
+    -->
+    <section class="ai-intro">
+      <h1 class="page-title title-sky"><span class="page-emoji" aria-hidden="true">🤖</span> How we use AI</h1>
+      <p class="lead-left">AI helped make 2ndServes, but people stay in charge. Here's exactly how, and where AI can go wrong.</p>
+    </section>
 
-    <h2>AI tools I used</h2>
-    <ul>
-      <li>TODO: tool name — what you used it for</li>
-    </ul>
+    <!-- 1. TOOLS -->
+    <section class="ai-block reveal">
+      <h2><span aria-hidden="true">🧰</span> AI tools I used</h2>
+      <div class="tool-list">
+        <div class="tool">
+          <p class="tool-name">💻 Claude <span class="muted">(by Anthropic)</span>: for building the website</p>
+          <p>Helped me plan the website, write and explain the HTML, CSS and JavaScript code, and test it on computers and phones.</p>
+        </div>
+        <div class="tool">
+          <p class="tool-name">🍳 Claude <span class="muted">(by Anthropic)</span>: for Leftover Chef</p>
+          <p>Created the recipe ideas for Leftover Chef from my own prompt. I checked and fixed every recipe before adding it.</p>
+        </div>
+      </div>
+    </section>
 
-    <h2>What the AI does on this site</h2>
-    <p>TODO</p>
+    <!-- 2. WHAT AI DOES ON THE SITE -->
+    <section class="ai-block reveal">
+      <h2><span aria-hidden="true">👩‍🍳</span> What AI does on this site</h2>
+      <p><strong>Leftover Chef</strong> suggests recipes for your rescued food. The recipes were made with AI <em>before</em> the site went online, then <strong>checked by a person</strong> and saved into the website.</p>
+      <ul class="check-list">
+        <li><span aria-hidden="true">📴</span> <strong>No live AI:</strong> the site never talks to an AI while you use it, so it works even offline.</li>
+        <li><span aria-hidden="true">🔑</span> <strong>No secret keys:</strong> there are no AI passwords (API keys) hidden in the code.</li>
+        <li><span aria-hidden="true">🔒</span> <strong>Private:</strong> nothing you type or reserve is sent anywhere. It stays in your own browser.</li>
+        <li><span aria-hidden="true">🔍</span> <strong>Open:</strong> on the Leftover Chef page you can click <em>"See the prompt we gave the AI"</em>.</li>
+      </ul>
+    </section>
 
-    <h2>What I built or changed myself</h2>
-    <p>TODO: your original contribution, beyond what the AI gave you.</p>
+    <!-- 3. WHAT I MADE MYSELF -->
+    <section class="ai-block reveal">
+      <h2><span aria-hidden="true">💡</span> What I made myself</h2>
+      <p><strong>Why I made it:</strong> I've seen good food being thrown away, while some families in our community struggle to afford meals. Wasting food is also bad for our planet. 2ndServes helps with all of these, and it saves students and families money too.</p>
+      <ul class="check-list">
+        <li><span aria-hidden="true">🎨</span> <strong>The idea:</strong> 2ndServes was my idea. I planned it first on a poster: shops sell their leftover food at a lower price, and part of the money gives free meals to families in need.</li>
+        <li><span aria-hidden="true">🌈</span> <strong>The look:</strong> I chose the colours from my poster, and I asked for moving things and more colour, while keeping it simple.</li>
+        <li><span aria-hidden="true">📑</span> <strong>Splitting into pages:</strong> I felt there was too much on one page, so I asked for separate pages, like slides.</li>
+        <li><span aria-hidden="true">✨</span> <strong>"Next stop" and "Want to look again?":</strong> I wanted visitors to never get stuck, so every page shows where to go next and which pages they've already seen.</li>
+      </ul>
+    </section>
 
-    <h2>Limits of the AI</h2>
-    <p>TODO: When can it be wrong? What should visitors double-check?</p>
+    <!-- 4. LIMITS -->
+    <section class="ai-block reveal">
+      <h2><span aria-hidden="true">⚠️</span> What AI can get wrong</h2>
+      <ul class="limit-list">
+        <li><strong>It can make mistakes</strong> or invent things that sound right but aren't.</li>
+        <li><strong>It doesn't know you:</strong> it can't know about your allergies or what's safe in your kitchen.</li>
+        <li><strong>Recipes aren't tested by a chef</strong>, so the cooking times are only a guide.</li>
+        <li><strong>Some numbers are estimates</strong>, like the CO₂ saved on the Tonight's food page.</li>
+      </ul>
+      <p><strong>Real examples from making this site:</strong></p>
+      <ul class="check-list">
+        <li><span aria-hidden="true">🔄</span> <strong>The "Seen" mistake:</strong> the AI made pages say "Seen ✓" even after I refreshed the page. I tested it, noticed it was wrong, and asked for it to be fixed. Now refreshing starts fresh.</li>
+        <li><span aria-hidden="true">📜</span> <strong>Too much on one page:</strong> the AI put everything on one long page. I felt it was confusing for visitors, so I asked for it to be split into separate pages.</li>
+      </ul>
+    </section>
 
-    <h2>Using AI responsibly</h2>
-    <p>TODO: safety, privacy, bias, fairness, and why a human still needs to decide.</p>
+    <!-- 5. RESPONSIBLE AI -->
+    <section class="ai-block reveal">
+      <h2><span aria-hidden="true">💚</span> Using AI responsibly</h2>
+      <div class="promise-grid">
+        <div class="promise"><span aria-hidden="true">👀</span><p><strong>A person checks</strong> every recipe before it goes on the site.</p></div>
+        <div class="promise"><span aria-hidden="true">🏷️</span><p><strong>Honest labels:</strong> every recipe says it was made with AI.</p></div>
+        <div class="promise"><span aria-hidden="true">🧯</span><p><strong>Safety first:</strong> a reminder about allergies, knives and the stove.</p></div>
+        <div class="promise"><span aria-hidden="true">🔒</span><p><strong>Privacy:</strong> no accounts, no tracking, nothing sent away.</p></div>
+        <div class="promise"><span aria-hidden="true">🐢</span><p><strong>For everyone:</strong> animations switch off if your device is set to "reduce motion".</p></div>
+        <div class="promise"><span aria-hidden="true">🧑‍⚖️</span><p><strong>People decide:</strong> AI gives ideas, but you choose what to cook.</p></div>
+      </div>
+      <p class="human-check"><strong>Why I always check what AI makes:</strong> AI can be wrong, and it can invent things that sound right. A wrong recipe could even hurt someone, for example a person with allergies. AI also doesn't know everyone's kitchen or family. And in the end, I'm the one putting it on my website, so I'm responsible for making sure it's right.</p>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <p>Made by TODO for CodeFest 2026</p>
+    <p>Made by Emma for CodeFest 2026 · <a href="about-ai.html">How we used AI</a></p>
   </footer>
 
+  <!-- The basket (My reservations) and pop-up messages are added by js/main.js -->
+  <script src="js/food-data.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

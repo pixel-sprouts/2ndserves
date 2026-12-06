@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For shops · 2ndServes</title>
+  <meta name="description" content="Shops can list their leftover food on 2ndServes in one minute.">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Tells the CSS that JavaScript is on, so scroll animations can start hidden -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">2nd<span>Serves</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="food.html">Tonight's food</a>
+      <a href="chef.html">Leftover Chef</a>
+      <a href="shops.html" aria-current="page">For shops</a>
+      <a href="about-ai.html">How we use AI</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- FOR SHOPS — the form is handled by js/main.js -->
+    <section id="shops" class="shops">
+      <h1 class="page-title title-sky"><span class="page-emoji" aria-hidden="true">🏪</span> For shops</h1>
+      <p class="muted reveal">Have good food left at the end of the day? List it in one minute instead of throwing it away.</p>
+
+      <div class="shops-layout">
+        <form class="shop-form reveal" novalidate autocomplete="off">
+          <div class="form-row">
+            <label>Shop name
+              <input name="shop" type="text" required maxlength="40" placeholder="e.g. Happy Bakes">
+            </label>
+            <label>Area
+              <input name="area" type="text" required maxlength="30" placeholder="e.g. Toa Payoh">
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>Type of shop
+              <select name="category">
+                <option value="bakery">🥖 Bakery</option>
+                <option value="supermarket">🛒 Supermarket</option>
+                <option value="hawker">🍜 Hawker</option>
+              </select>
+            </label>
+            <label>Picture
+              <select name="emoji">
+                <option>🥐</option><option>🍞</option><option>🧁</option><option>🍰</option><option>🍩</option>
+                <option>🍌</option><option>🍎</option><option>🍊</option><option>🥦</option><option>🥕</option>
+                <option>🍚</option><option>🍗</option><option>🥟</option><option>🍜</option><option>🍱</option>
+                <option>🥪</option><option>🍕</option>
+              </select>
+            </label>
+          </div>
+
+          <label>What food is it?
+            <input name="foodName" type="text" required maxlength="50" placeholder="e.g. Chocolate cake (2 slices)">
+          </label>
+
+          <div class="form-row">
+            <label>Normal price (S$)
+              <input name="price" type="number" required min="0.5" max="100" step="0.1" placeholder="6.00">
+            </label>
+            <label>2ndServes price (S$)
+              <input name="salePrice" type="number" required min="0.1" max="100" step="0.1" placeholder="2.50">
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>Pickup from
+              <input name="pickupFrom" type="time" required value="20:00">
+            </label>
+            <label>Pickup until
+              <input name="pickupTo" type="time" required value="21:00">
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>How many?
+              <input name="left" type="number" required min="1" max="50" step="1" value="3">
+            </label>
+            <label>Size
+              <select name="weight">
+                <option value="0.3">Small (about 0.3 kg)</option>
+                <option value="0.6" selected>Medium (about 0.6 kg)</option>
+                <option value="1">Large (about 1 kg)</option>
+              </select>
+            </label>
+          </div>
+
+          <p class="form-error" role="alert"></p>
+          <p class="form-success" role="status"></p>
+          <button class="button" type="submit">📢 List my food</button>
+          <button class="link-button shop-reset" type="button" hidden>Remove the food I added</button>
+        </form>
+
+        <div class="shop-side reveal">
+          <p class="preview-title">👀 Preview</p>
+          <div class="shop-preview"></div>
+          <ul class="shop-benefits">
+            <li>💸 Earn money instead of throwing food away</li>
+            <li>🌏 Help the planet with less waste</li>
+            <li>📣 Meet new customers nearby</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made by Emma for CodeFest 2026 · <a href="about-ai.html">How we used AI</a></p>
+  </footer>
+
+  <!-- The basket (My reservations) and pop-up messages are added by js/main.js -->
+  <script src="js/food-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

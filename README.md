@@ -16,18 +16,30 @@ Theme: UN Sustainable Development Goals x Generative AI.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page (entry page for GitHub Pages and the ZIP) |
+| `index.html` | Home page: the story + 3 big buttons (entry page for GitHub Pages and the ZIP) |
+| `food.html` | Tonight's food: reserve leftovers, plus Your impact |
+| `chef.html` | Leftover Chef: recipe ideas for your food |
+| `shops.html` | For shops: form to list leftover food |
 | `about-ai.html` | Required: how AI is used, its limits, and ethics |
 | `css/style.css` | All styling; change colours at the top |
 | `js/main.js` | Menu, the "Try it" feature, saving to localStorage |
-| `js/ai-fallback.js` | Saved AI answers so the demo works offline with no API key |
+| `js/food-data.js` | Tonight's food (pretend shops), plus impact settings |
+| `js/leftover-chef.js` | Saved AI recipes for Leftover Chef: checked by me, works offline, no API key |
 | `CNAME` | Tells GitHub Pages to serve the site at 2ndserves.com |
 | `notes/prompt-journal.md` | Prompt journal (export to PDF to submit) |
 | `scripts/make-zip.sh` | Builds the submission ZIP in `dist/` |
 
 ## Run it locally
 
-Double-click `index.html`, or open it in your browser. No install needed.
+Start the preview server from this folder:
+
+```bash
+python3 scripts/serve.py
+```
+
+Then open http://localhost:8080. Refresh after each change. The server tells the browser not to keep old copies, so you always see your latest files.
+
+You can also just double-click `index.html`.
 
 ## Put it on GitHub Pages
 
