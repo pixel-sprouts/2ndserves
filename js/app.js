@@ -1,0 +1,461 @@
+// ===== Shared parts that every page needs =====
+// Every page loads js/config.js, js/store.js and then this file.
+// It draws the parts that are the same on every page, and has small
+// helpers (money, food cards, tiers...) that the page scripts use.
+
+const currentPage = location.pathname.split("/").pop() || "index.html";
+
+// Send people who aren't logged in to the login page, then bring them back here
+function goToLogin() {
+  location.href = `login.html?next=${encodeURIComponent(currentPage + location.search)}`;
+}
+
+// ===== Small helpers =====
+
+// Makes text safe to put inside HTML (so a "<" in a food name can't break the page)
+function escapeHTML(text) {
+  const div = document.createElement("div");
+  div.textContent = text ?? "";
+  return div.innerHTML;
+}
+
+// 7.5 -> "S$7.50"
+function money(amount) {
+  return "S$" + Number(amount || 0).toFixed(2);
+}
+
+// 1.25 -> "1.3 kg"
+function kg(amount) {
+  return Number(amount || 0).toFixed(1) + " kg";
+}
+
+function co2For(kgOfFood) {
+  return Number(kgOfFood || 0) * IMPACT.co2PerKgFood;
+}
+
+function carKmFor(kgOfCo2) {
+  return Math.round(Number(kgOfCo2 || 0) / IMPACT.co2PerCarKm);
+}
+
+function carLineText(kgOfCo2) {
+  const km = carKmFor(kgOfCo2);
+  return km > 0 ? `🚗 That's about the same CO₂ as driving a car for ${km.toLocaleString()} km!` : "";
+}
+
+// "20:30" -> "8:30 pm"
+function niceTime(value) {
+  const [hours, minutes] = String(value).split(":").map(Number);
+  const suffix = hours >= 12 ? "pm" : "am";
+  const hour12 = hours % 12 === 0 ? 12 : hours % 12;
+  return `${hour12}:${String(minutes).padStart(2, "0")} ${suffix}`;
+}
+
+function pickupText(from, to) {
+  return `${niceTime(from)} – ${niceTime(to)}`;
+}
+
+// A short code the buyer shows at the shop, e.g. "7F3A"
+function pickupCode(reservationId) {
+  let number = 0;
+  for (const letter of String(reservationId)) number = (number * 31 + letter.charCodeAt(0)) % 1679616;
+  return number.toString(36).toUpperCase().padStart(4, "0");
+}
+
+// Shows a message when something isn't allowed (the store says why)
+function tryAction(action) {
+  try {
+    return action();
+  } catch (error) {
+    showToast("⚠️ " + error.message);
+    return undefined;
+  }
+}
+
+// ===== Tiers =====
+// Which tier someone is in, and how far to the next one
+function tierFor(kgSaved, tiers) {
+  let index = 0;
+  tiers.forEach((tier, i) => { if (kgSaved >= tier.fromKg) index = i; });
+  const tier = tiers[index];
+  const next = tiers[index + 1] || null;
+  const progress = next ? (kgSaved - tier.fromKg) / (next.fromKg - tier.fromKg) : 1;
+  return { tier, next, progress: Math.max(0, Math.min(1, progress)), toNext: next ? next.fromKg - kgSaved : 0 };
+}
+
+function tierBadge(kgSaved, tiers) {
+  const { tier } = tierFor(kgSaved, tiers);
+  return `<span class="tier-badge tier-${tier.name.toLowerCase()}">${tier.emoji} ${escapeHTML(tier.name)}</span>`;
+}
+
+// A bar that shows how close someone is to the next tier
+function tierProgressHTML(kgSaved, tiers, who) {
+  const { tier, next, progress, toNext } = tierFor(kgSaved, tiers);
+  const steps = tiers.map((t) => `
+    <li class="${t === tier ? "current" : kgSaved >= t.fromKg ? "done" : ""}">
+      <span aria-hidden="true">${t.emoji}</span> ${escapeHTML(t.name)}
+      <small>${t.fromKg} kg+</small>
+    </li>`).join("");
+
+  return `
+    <div class="tier-card">
+      <p class="tier-now">${tierBadge(kgSaved, tiers)}</p>
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+           aria-valuenow="${Math.round(progress * 100)}" aria-label="Progress to the next tier">
+        <div class="progress-fill" style="width:${progress * 100}%"></div>
+      </div>
+      <p class="tier-next">${next
+        ? `Save <strong>${kg(toNext)}</strong> more food to become ${next.emoji} <strong>${escapeHTML(next.name)}</strong>!`
+        : `🎉 ${escapeHTML(who)} reached the top tier. Amazing!`}</p>
+      <ol class="tier-steps">${steps}</ol>
+    </div>
+  `;
+}
+
+// ===== Pickup countdown =====
+function todayAt(timeValue) {
+  const [hours, minutes] = String(timeValue).split(":").map(Number);
+  const date = new Date();
+  date.setHours(hours, minutes, 0, 0);
+  return date;
+}
+
+// 95 minutes -> "1h 35m", 20 minutes -> "20 min"
+function duration(minutes) {
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest ? `${hours}h ${rest}m` : `${hours}h`;
+}
+
+function countdown(from, to) {
+  const start = todayAt(from);
+  const end = todayAt(to);
+  const now = new Date();
+  const minutesTo = (date) => Math.max(1, Math.ceil((date - now) / 60000));
+
+  if (now < start) return { text: `⏳ Pickup opens in ${duration(minutesTo(start))}`, state: "soon" };
+  if (now < end)   return { text: `⏰ Collect now! Closes in ${duration(minutesTo(end))}`, state: "now" };
+  return { text: "🌙 Pickup closed for tonight. Back tomorrow!", state: "closed" };
+}
+
+function countdownHTML(from, to) {
+  const { text, state } = countdown(from, to);
+  return `<p class="countdown countdown-${state}" data-from="${escapeHTML(from)}" data-to="${escapeHTML(to)}">${text}</p>`;
+}
+
+// Update every countdown on the page every 30 seconds
+setInterval(() => {
+  for (const element of document.querySelectorAll(".countdown")) {
+    const { text, state } = countdown(element.dataset.from, element.dataset.to);
+    element.textContent = text;
+    element.className = `countdown countdown-${state}`;
+  }
+}, 30000);
+
+// ===== Food card =====
+// food = food from the store, with food.shop = { name, area, category }
+// options.mine    = how many the visitor has reserved
+// options.button  = false to hide the Reserve button (e.g. in a preview)
+// options.animate = true to slide in when scrolled to
+function foodCard(food, options = {}) {
+  const shop = food.shop || {};
+  const percentOff = food.price > 0 ? Math.round((1 - food.salePrice / food.price) * 100) : 0;
+  const left = food.quantity;
+  const mine = options.mine || 0;
+  const fewLeft = left > 0 && left <= 3;
+
+  let leftText = `${left} left`;
+  if (left === 0) leftText = "Sold out";
+  else if (fewLeft) leftText = `🔥 Only ${left} left`;
+
+  const button = options.button === false ? "" : `
+      <button class="button food-button" data-id="${food.id}" ${left === 0 ? "disabled" : ""}>
+        ${left === 0 ? "Sold out" : mine > 0 ? "Reserve 1 more" : "Reserve"}
+      </button>`;
+
+  return `
+    <article class="food-card cat-${escapeHTML(shop.category)} reveal ${options.animate ? "" : "visible"} ${left === 0 ? "sold-out" : ""}" data-card="${food.id}">
+      <span class="discount">-${percentOff}%</span>
+      <p class="food-emoji" aria-hidden="true">${escapeHTML(food.emoji)}</p>
+      <p class="food-tag">${CATEGORIES[shop.category] || ""}${options.isNew ? ` <span class="new-badge">New</span>` : ""}</p>
+      <h3>${escapeHTML(food.name)}</h3>
+      <p class="food-shop">${escapeHTML(shop.name)} · ${escapeHTML(shop.area)}</p>
+      <p class="food-price">
+        <span class="price-new">${money(food.salePrice)}</span>
+        <s class="price-old">${money(food.price)}</s>
+      </p>
+      <p class="food-meta">
+        <span>🕗 ${pickupText(food.pickupFrom, food.pickupTo)}</span>
+        <span class="${fewLeft || left === 0 ? "few-left" : ""}">${leftText}</span>
+      </p>
+      ${countdownHTML(food.pickupFrom, food.pickupTo)}
+      ${mine > 0 ? `<p class="my-count">✓ You reserved ${mine}</p>` : ""}
+      ${button}
+    </article>
+  `;
+}
+
+// ===== Everyone's impact (Home and Tonight's food) =====
+function communityNumbers() {
+  const stats = Store.communityStats();
+  return {
+    items: stats.items,
+    kg: stats.kg,
+    co2: co2For(stats.kg),
+    meals: Math.floor(stats.items / IMPACT.itemsPerFreeMeal),
+    shops: stats.shops,
+    buyers: stats.buyers,
+  };
+}
+
+// ===== Header: links for your role, and log in / log out =====
+const ROLE_LINKS = {
+  buyer:  { href: "me.html",    label: "🌱 My impact" },
+  seller: { href: "shop.html",  label: "🏪 My shop" },
+  admin:  { href: "admin.html", label: "🛠️ Admin" },
+};
+
+function drawAccountLinks() {
+  const nav = document.querySelector(".site-nav");
+  if (!nav) return;
+
+  let area = nav.querySelector(".account-area");
+  if (!area) {
+    area = document.createElement("span");
+    area.className = "account-area";
+    nav.appendChild(area);
+  }
+
+  const me = Store.me();
+  if (!me) {
+    area.innerHTML = `<a class="login-link" href="login.html" ${currentPage === "login.html" ? `aria-current="page"` : ""}>Log in</a>`;
+    return;
+  }
+
+  const link = ROLE_LINKS[me.role];
+  area.innerHTML = `
+    <a href="${link.href}" ${currentPage === link.href ? `aria-current="page"` : ""}>${link.label}</a>
+    <span class="hello">Hi, ${escapeHTML(me.nickname)}</span>
+    <a class="switch-link" href="login.html">Switch</a>
+    <button class="link-button logout-button" type="button">Log out</button>
+  `;
+  area.querySelector(".logout-button").addEventListener("click", () => {
+    Store.logOut();
+    location.href = "index.html";
+  });
+}
+
+// ===== Keep exploring: buttons to the other pages =====
+// On the main pages (not Home), add "← Back to home" at the top, and at the
+// bottom some big buttons to the other pages, with the next one marked
+// "Next stop", like going to the next slide.
+const SITE_PAGES = [
+  { href: "food.html",     emoji: "🛍️", title: "Tonight's food", text: "Reserve good food at a lower price", style: "explore-food" },
+  { href: "chef.html",     emoji: "👩‍🍳", title: "Leftover Chef",  text: "Get recipe ideas for your food",     style: "explore-chef" },
+  { href: "shops.html",    emoji: "🏪", title: "For shops",      text: "Top food savers, and how to join",   style: "explore-shops" },
+  { href: "about-ai.html", emoji: "🤖", title: "How we use AI",  text: "See how AI helped, and its limits",  style: "explore-ai" },
+];
+
+// Remember which pages were seen during THIS visit (sessionStorage forgets
+// when the tab is closed, so every new visitor starts fresh).
+const VISITED_KEY = "2ndserves-visited";
+let visited = [];
+try { visited = JSON.parse(sessionStorage.getItem(VISITED_KEY)) || []; } catch { /* blocked: start empty */ }
+
+// Pressing refresh starts a fresh visit (no "Seen" badges).
+// Clicking between pages still remembers.
+if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+  visited = [];
+  try { sessionStorage.setItem(VISITED_KEY, "[]"); } catch { /* not saved, that's OK */ }
+}
+if (SITE_PAGES.some((page) => page.href === currentPage) && !visited.includes(currentPage)) {
+  visited.push(currentPage);
+  try { sessionStorage.setItem(VISITED_KEY, JSON.stringify(visited)); } catch { /* not saved, that's OK */ }
+}
+const wasSeen = (href) => visited.includes(href);
+
+function drawKeepExploring() {
+  // Home page: put a "Seen ✓" badge on the big buttons already visited
+  for (const card of document.querySelectorAll(".explore .explore-card")) {
+    if (wasSeen(card.getAttribute("href"))) {
+      card.classList.add("seen");
+      card.insertAdjacentHTML("afterbegin", `<span class="seen-badge">Seen ✓</span>`);
+    }
+  }
+
+  const here = SITE_PAGES.findIndex((page) => page.href === currentPage);
+  const mainArea = document.querySelector("main");
+  if (here === -1 || !mainArea) return; // only on the main pages
+
+  const others = [...SITE_PAGES.slice(here + 1), ...SITE_PAGES.slice(0, here)];
+  const nextStop = others.find((page) => !wasSeen(page.href));
+  const seenAll = !nextStop;
+
+  const cards = others.map((page) => {
+    const seen = wasSeen(page.href);
+    let badge = "";
+    if (page === nextStop) badge = `<span class="next-badge">Next stop ✨</span>`;
+    else if (seen) badge = `<span class="seen-badge">Seen ✓</span>`;
+
+    return `
+      <a class="explore-card ${page.style} ${seen ? "seen" : ""}" href="${page.href}">
+        ${badge}
+        <span class="explore-emoji" aria-hidden="true">${page.emoji}</span>
+        <span class="explore-title">${page.title}</span>
+        <span class="explore-text">${seen ? "Want to look again? 👀" : page.text}</span>
+        <span class="explore-go" aria-hidden="true">${seen ? "↺" : "→"}</span>
+      </a>
+    `;
+  }).join("");
+
+  mainArea.insertAdjacentHTML("afterbegin", `<a class="back-home" href="index.html">← Back to home</a>`);
+  mainArea.insertAdjacentHTML("beforeend", `
+    <section class="keep-exploring ${seenAll ? "seen-all" : ""}">
+      <h2>${seenAll ? "🎉 You've seen it all!" : "🌱 Keep exploring"}</h2>
+      <p class="muted">${seenAll ? "Want to look again? Pick a page below, or head back home." : "There's more to discover. Where to next?"}</p>
+      <div class="explore-grid count-${others.length}">${cards}</div>
+      <div class="explore-actions">
+        <a class="button back-home-button" href="index.html">🏠 Back to home</a>
+        <button class="button share-button">📣 Tell a friend</button>
+      </div>
+    </section>
+  `);
+}
+
+// ===== Tell a friend (share button) =====
+// From the poster's "Small Risks": "People may not know about it."
+document.addEventListener("click", async (event) => {
+  if (!event.target.closest(".share-button")) return;
+
+  const link = "https://2ndserves.com/";
+  const message = "2ndServes: good food from local shops at a lower price, instead of throwing it away! 🌏";
+
+  if (navigator.share) {
+    try { await navigator.share({ title: "2ndServes", text: message, url: link }); } catch { /* closed, fine */ }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(`${message} ${link}`);
+    showToast("📋 Link copied! Paste it to a friend.");
+  } catch {
+    showToast(`Share this link: ${link}`);
+  }
+});
+
+// ===== Mobile menu =====
+function setUpMenu() {
+  const navToggle = document.querySelector(".nav-toggle");
+  const nav = document.querySelector(".site-nav");
+  if (!navToggle || !nav) return;
+  navToggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+}
+
+// ===== Scroll-in animation =====
+// When an element with class="reveal" scrolls into view, add "visible"
+// so the CSS fades it in. Each one only animates once.
+const revealObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.15 })
+  : null;
+
+function watchReveal(elements) {
+  elements.forEach((element) => {
+    if (revealObserver) revealObserver.observe(element);
+    else element.classList.add("visible");
+  });
+}
+
+// ===== Numbers that count up =====
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function formatStat(element, value) {
+  const decimals = Number(element.dataset.decimals || 0);
+  return (element.dataset.prefix || "") + value.toFixed(decimals) + (element.dataset.suffix || "");
+}
+
+function countTo(element, target) {
+  const start = Number(element.dataset.value || 0);
+  element.dataset.value = target;
+  const runId = Number(element.dataset.run || 0) + 1;
+  element.dataset.run = runId;
+
+  if (reduceMotion || start === target) {
+    element.textContent = formatStat(element, target);
+    return;
+  }
+
+  const startTime = performance.now();
+  function step(now) {
+    if (Number(element.dataset.run) !== runId) return; // a newer count took over
+    const progress = Math.min((now - startTime) / 900, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);        // fast start, gentle stop
+    element.textContent = formatStat(element, start + (target - start) * eased);
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// Fill every [data-stat] inside `box` from an object of numbers.
+// The numbers start counting when the box scrolls into view.
+function showStats(box, numbers) {
+  const fill = () => {
+    for (const element of box.querySelectorAll("[data-stat]")) {
+      countTo(element, Number(numbers[element.dataset.stat] || 0));
+    }
+  };
+  if (box.dataset.seen || !("IntersectionObserver" in window)) return fill();
+
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      box.dataset.seen = "yes";
+      observer.disconnect();
+      fill();
+    }
+  }, { threshold: 0.3 });
+  observer.observe(box);
+}
+
+// ===== Celebration =====
+function confetti() {
+  if (reduceMotion) return;
+  const pieces = ["🎉", "🍽️", "💚", "✨", "🥳", "🌱"];
+  for (let i = 0; i < 16; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti";
+    piece.textContent = pieces[i % pieces.length];
+    const angle = (i / 16) * Math.PI * 2;
+    const distance = 120 + Math.random() * 120;
+    piece.style.setProperty("--x", `${Math.cos(angle) * distance}px`);
+    piece.style.setProperty("--y", `${Math.sin(angle) * distance}px`);
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 1300);
+  }
+}
+
+// ===== Toast (small pop-up message) =====
+document.body.insertAdjacentHTML("beforeend", `<div class="toast" role="status" aria-live="polite"></div>`);
+const toast = document.querySelector(".toast");
+let toastTimer;
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 3500);
+}
+
+// ===== Start =====
+setUpMenu();
+drawKeepExploring();
+drawAccountLinks();
+Store.onChange(drawAccountLinks); // another tab changed a nickname, etc.
+watchReveal(document.querySelectorAll(".reveal"));

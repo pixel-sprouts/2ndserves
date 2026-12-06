@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My shop · 2ndServes</title>
+  <meta name="description" content="List your shop's leftover food and see how much food you've saved.">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">2nd<span>Serves</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="food.html">Tonight's food</a>
+      <a href="chef.html">Leftover Chef</a>
+      <a href="shops.html">For shops</a>
+      <a href="about-ai.html">How we use AI</a>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <h1 class="page-title title-sky"><span class="page-emoji" aria-hidden="true">🏪</span> <span class="shop-title">My shop</span></h1>
+    <p class="muted shop-subtitle"></p>
+
+    <!-- NOT A SELLER YET: type the invite code -->
+    <section class="panel join-panel" hidden>
+      <h2>Join your shop</h2>
+      <p>Type the invite code that 2ndServes gave your shop. Then you can list your shop's leftover food.</p>
+      <form class="app-form inline-form join-form" novalidate>
+        <label>Invite code
+          <input name="code" type="text" maxlength="8" autocomplete="off" placeholder="e.g. 7F3A9C21">
+        </label>
+        <button class="button" type="submit">Join</button>
+      </form>
+      <p class="muted">No code yet? Ask the 2ndServes team to add your shop.</p>
+    </section>
+
+    <p class="panel admin-note" hidden>🛠️ You're an admin. Shops are managed on the <a href="admin.html">Admin page</a>.</p>
+
+    <div class="seller-area" hidden>
+      <!-- TIER AND NUMBERS -->
+      <section class="panel">
+        <h2>Our shop's tier</h2>
+        <div class="tier-box"></div>
+        <div class="stats shop-stats">
+          <div class="stat">
+            <p class="stat-emoji" aria-hidden="true">🍱</p>
+            <p class="stat-number" data-stat="items">0</p>
+            <p class="stat-label">items rescued</p>
+          </div>
+          <div class="stat">
+            <p class="stat-emoji" aria-hidden="true">⚖️</p>
+            <p class="stat-number" data-stat="kg" data-decimals="1" data-suffix=" kg">0 kg</p>
+            <p class="stat-label">food saved from the bin</p>
+          </div>
+          <div class="stat">
+            <p class="stat-emoji" aria-hidden="true">🌏</p>
+            <p class="stat-number" data-stat="co2" data-decimals="1" data-suffix=" kg">0 kg</p>
+            <p class="stat-label">CO₂ kept out of the air*</p>
+          </div>
+          <div class="stat">
+            <p class="stat-emoji" aria-hidden="true">💸</p>
+            <p class="stat-number" data-stat="earned" data-decimals="2" data-prefix="S$">S$0.00</p>
+            <p class="stat-label">earned instead of thrown away</p>
+          </div>
+        </div>
+        <p class="demo-note">* An estimate: about 2.5 kg of CO₂ for every 1 kg of food that isn't wasted.</p>
+      </section>
+
+      <!-- PICKUPS -->
+      <section class="panel">
+        <h2>📋 Waiting to be collected</h2>
+        <p class="muted">Check the customer's pickup code, take the payment, then press "Collected".</p>
+        <ul class="res-list pickup-list"></ul>
+      </section>
+
+      <!-- ADD FOOD -->
+      <section class="panel">
+        <h2>➕ List leftover food</h2>
+        <div class="shops-layout">
+          <form class="shop-form" novalidate autocomplete="off">
+            <label>What food is it?
+              <input name="foodName" type="text" required maxlength="50" placeholder="e.g. Chocolate cake (2 slices)">
+            </label>
+
+            <div class="form-row">
+              <label>Picture
+                <select name="emoji"></select>
+              </label>
+              <label>Leftover Chef type <span class="muted">(optional)</span>
+                <select name="kind">
+                  <option value="">Other</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>Normal price (S$)
+                <input name="price" type="number" required min="0.5" max="100" step="0.1" placeholder="6.00">
+              </label>
+              <label>2ndServes price (S$)
+                <input name="salePrice" type="number" required min="0.1" max="100" step="0.1" placeholder="2.50">
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>Pickup from
+                <input name="pickupFrom" type="time" required value="20:00">
+              </label>
+              <label>Pickup until
+                <input name="pickupTo" type="time" required value="21:00">
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>How many?
+                <input name="quantity" type="number" required min="1" max="50" step="1" value="3">
+              </label>
+              <label>Size
+                <select name="weight">
+                  <option value="0.3">Small (about 0.3 kg)</option>
+                  <option value="0.6" selected>Medium (about 0.6 kg)</option>
+                  <option value="1">Large (about 1 kg)</option>
+                </select>
+              </label>
+            </div>
+
+            <p class="form-error" role="alert"></p>
+            <p class="form-success" role="status"></p>
+            <button class="button" type="submit">📢 List my food</button>
+          </form>
+
+          <div class="shop-side">
+            <p class="preview-title">👀 Preview</p>
+            <div class="shop-preview"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MY FOOD -->
+      <section class="panel">
+        <h2>🍱 Our food on 2ndServes</h2>
+        <ul class="res-list product-list"></ul>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="panel">
+        <h2>📜 Recently finished</h2>
+        <ul class="res-list history-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made by Emma for CodeFest 2026 · <a href="about-ai.html">How we used AI</a></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

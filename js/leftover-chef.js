@@ -21,7 +21,7 @@ window.LEFTOVER_CHEF = {
     "have, 4 short steps, and one sentence about how it saves food. Keep it safe for kids, and say when an adult " +
     "should help.",
 
-  // Recipes for each food. The key is the food's id from js/food-data.js.
+  // Recipes for each food. The key is the food kind from KINDS in js/config.js.
   // Recipes that use TWO foods together join the ids with "+".
   recipes: {
     croissants: [
