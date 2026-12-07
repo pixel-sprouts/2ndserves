@@ -1958,3 +1958,65 @@ h2:has(> .h-icon) { display: flex; align-items: center; gap: 12px; }
   .dashboard .panel h2 { font-size: 1.3rem; }
   .dashboard .panel h2 .h-icon { flex-basis: 34px; width: 34px; height: 34px; padding: 8px; }
 }
+
+/* ===== Tier colours: Seedling = bronze, Sprout = silver, Tree = gold, Forest = platinum =====
+   Used by the tier boxes, the tier badges and the tier list on For shops. */
+.tier-seedling { --metal-1: #fbe7d3; --metal-2: #e6b183; --metal-edge: #b97a43; --metal-text: #6b3f16; }
+.tier-sprout   { --metal-1: #f7f8fa; --metal-2: #d3d9df; --metal-edge: #9aa5b1; --metal-text: #3f4a55; }
+.tier-tree     { --metal-1: #fff5d1; --metal-2: #f3cf5b; --metal-edge: #c99a12; --metal-text: #634700; }
+.tier-forest   { --metal-1: #f2f7ff; --metal-2: #cddcf2; --metal-edge: #7f9cc4; --metal-text: #253a57; }
+
+/* Tier badge (e.g. "Tree") */
+.tier-badge[class*="tier-"] {
+  background: linear-gradient(135deg, var(--metal-1), var(--metal-2));
+  color: var(--metal-text);
+  border: 1px solid var(--metal-edge);
+}
+
+/* The 4 tier boxes */
+.tier-steps li[class*="tier-"] {
+  background: linear-gradient(135deg, var(--metal-1), var(--metal-2));
+  border: 2px solid var(--metal-edge);
+  color: var(--metal-text);
+}
+.tier-steps li[class*="tier-"] small { color: var(--metal-text); opacity: 0.8; }
+/* Not reached yet: paler, with a dashed edge */
+.tier-steps li.locked { opacity: 0.5; border-style: dashed; }
+/* Where you are now: a bit bigger, with a glow */
+.tier-steps li.current {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8), 0 8px 20px rgba(31, 42, 36, 0.15);
+}
+.tier-steps li.current::after {
+  content: "You are here";
+  display: block;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Tier list on the For shops page */
+.tier-legend li[class*="tier-"] {
+  background: linear-gradient(135deg, var(--metal-1), var(--metal-2));
+  border: 2px solid var(--metal-edge);
+  color: var(--metal-text);
+}
+.tier-legend li[class*="tier-"] .muted { color: var(--metal-text); opacity: 0.8; }
+
+/* Platinum gets a soft shine */
+.tier-forest { position: relative; overflow: hidden; }
+.tier-forest::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.7) 45%, transparent 60%);
+  transform: translateX(-100%);
+  animation: shine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shine {
+  0%, 60% { transform: translateX(-100%); }
+  100%    { transform: translateX(100%); }
+}

@@ -8,7 +8,7 @@
   document.querySelector(".tier-legend").innerHTML = SHOP_TIERS.map((tier, i) => {
     const next = SHOP_TIERS[i + 1];
     const range = next ? `${tier.fromKg}–${next.fromKg} kg saved` : `${tier.fromKg} kg or more`;
-    return `<li><span class="tier-legend-emoji" aria-hidden="true">${tier.emoji}</span> <strong>${escapeHTML(tier.name)}</strong> <span class="muted">${range}</span></li>`;
+    return `<li class="tier-${tier.name.toLowerCase()}"><span class="tier-legend-emoji" aria-hidden="true">${tier.emoji}</span> <strong>${escapeHTML(tier.name)}</strong> <span class="muted">${range}</span></li>`;
   }).join("");
 
   function draw() {

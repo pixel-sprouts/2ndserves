@@ -91,7 +91,7 @@ function tierBadge(kgSaved, tiers) {
 function tierProgressHTML(kgSaved, tiers, who) {
   const { tier, next, progress, toNext } = tierFor(kgSaved, tiers);
   const steps = tiers.map((t) => `
-    <li class="${t === tier ? "current" : kgSaved >= t.fromKg ? "done" : ""}">
+    <li class="tier-${t.name.toLowerCase()} ${t === tier ? "current" : kgSaved >= t.fromKg ? "done" : "locked"}">
       <span aria-hidden="true">${t.emoji}</span> ${escapeHTML(t.name)}
       <small>${t.fromKg} kg+</small>
     </li>`).join("");
