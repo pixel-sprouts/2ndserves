@@ -1939,3 +1939,22 @@ h2:has(> .h-icon) { display: flex; align-items: center; gap: 12px; }
   body:has(.site-menu) .site-nav > a { display: none; }
   body:has(.site-menu) .site-nav .account-area { border-left: 0; margin-left: 0; padding-left: 0; }
 }
+
+/* Bigger card headings on the dashboards (still smaller than the page title) */
+.dashboard .panel h2 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.dashboard .panel h2 .h-icon {
+  flex-basis: 40px;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 12px;
+}
+@media (max-width: 640px) {
+  .dashboard .panel h2 { font-size: 1.3rem; }
+  .dashboard .panel h2 .h-icon { flex-basis: 34px; width: 34px; height: 34px; padding: 8px; }
+}
