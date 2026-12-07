@@ -1,3 +1,7 @@
+/* Modern font (Plus Jakarta Sans) from Google Fonts. Without internet,
+   e.g. the offline ZIP, the computer's own font is used instead. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 /* ===== Colours and sizes — change these to restyle the whole site ===== */
 :root {
   --bg: #fffaf3;
@@ -13,7 +17,7 @@
   --shadow: 0 10px 30px rgba(31, 42, 36, 0.08);
   --radius: 14px;
   --max-width: 1080px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* Always light, even when the computer or Chrome is in dark mode */
   color-scheme: only light;
 }
@@ -1310,7 +1314,8 @@ a.basket-button { text-decoration: none; }
 .tab.active { background: var(--brand); border-color: var(--brand); color: #fff; }
 
 /* ----- Dashboard pages (My impact, My shop, Admin) ----- */
-.dashboard section { padding: 0; }
+/* (cards keep their inner spacing; only plain sections lose theirs) */
+.dashboard section:not(.panel) { padding: 0; }
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1680,4 +1685,240 @@ body.has-side-menu { padding-left: 68px; }
   .side-badge,
   .side-menu:hover .side-badge { left: 50%; right: auto; top: 2px; margin-left: 4px; }
   .has-side-menu .toast { bottom: 86px; }
+}
+
+/* =====================================================================
+   Modern look for the dashboards (My shop, My impact, Admin)
+   Clean font, line icons in soft coloured squares, roomy cards.
+   ===================================================================== */
+h1, h2, h3 { letter-spacing: -0.02em; }
+
+/* Line icons drawn by fillIcons() in js/app.js */
+.ui-icon {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dashboard { padding-top: 8px; padding-bottom: 48px; }
+
+/* Page header: icon square + name, then a small line underneath */
+.dashboard .page-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0 6px;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  text-decoration: none;
+}
+.page-icon {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(47, 143, 91, 0.12);
+  color: var(--brand);
+}
+.title-sky .page-icon    { background: rgba(42, 167, 201, 0.14); color: #1d7c96; }
+.title-orange .page-icon { background: rgba(242, 169, 59, 0.18); color: #b86e0b; }
+.title-pink .page-icon   { background: rgba(232, 87, 126, 0.13); color: #c13a61; }
+.dashboard .shop-subtitle,
+.dashboard .hello-line { margin: 0 0 28px 72px; font-size: 1rem; }
+
+/* Cards */
+.dashboard .panel {
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(31, 42, 36, 0.04), 0 8px 24px rgba(31, 42, 36, 0.05);
+}
+.dashboard .panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.dashboard .panel h2 + .muted { margin-top: -10px; }
+.h-icon {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(47, 143, 91, 0.1);
+  color: var(--brand);
+}
+
+/* Number cards: icon square on top, big number, small label */
+.dashboard .stats { gap: 16px; margin-top: 20px; }
+.dashboard .stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 20px;
+  text-align: left;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.dashboard .stat:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(31, 42, 36, 0.06); }
+.stat-icon {
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: rgba(47, 143, 91, 0.12);
+  color: var(--brand);
+}
+.stat:nth-child(2) .stat-icon { background: rgba(242, 169, 59, 0.18); color: #b86e0b; }
+.stat:nth-child(3) .stat-icon { background: rgba(42, 167, 201, 0.14); color: #1d7c96; }
+.stat:nth-child(4) .stat-icon { background: rgba(232, 87, 126, 0.13); color: #c13a61; }
+.dashboard .stat-number {
+  font-size: clamp(1.6rem, 3.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text);
+}
+.dashboard .stat-label { font-size: 0.88rem; color: var(--muted); }
+
+/* Tier steps */
+.dashboard .tier-steps { gap: 12px; margin-top: 18px; }
+.dashboard .tier-steps li { padding: 12px 8px; border-radius: 14px; }
+.dashboard .progress-bar { height: 12px; }
+
+/* Lists of pickups / food */
+.dashboard .res-item { padding: 16px 18px; border-radius: 16px; }
+
+/* Forms inside cards */
+.dashboard .shop-form,
+.dashboard .app-form {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.dashboard .demo-note { text-align: left; margin-top: 16px; }
+
+@media (max-width: 640px) {
+  .dashboard .panel { padding: 22px 18px; }
+  .dashboard .shop-subtitle,
+  .dashboard .hello-line { margin-left: 0; }
+  .page-icon { flex-basis: 48px; width: 48px; height: 48px; padding: 12px; border-radius: 15px; }
+}
+/* Space under the page title (pulled back up when a small line follows it) */
+.dashboard .page-title { margin-bottom: 26px; }
+.dashboard .page-title + .shop-subtitle,
+.dashboard .page-title + .hello-line { margin-top: -20px; }
+
+/* =====================================================================
+   Modern icons on every page (line icons drawn by fillIcons in js/app.js)
+   ===================================================================== */
+
+/* Page header on every page: icon square + title, no underline */
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 800;
+}
+.page-title[class*="title-"] { text-decoration: none; }
+.title-orange .page-icon, .chef-intro .page-icon { background: rgba(242, 169, 59, 0.18); color: #b86e0b; }
+.chef-intro .page-icon { background: rgba(232, 87, 126, 0.13); color: #c13a61; }
+
+/* Big icon squares: feature cards, steps, explore buttons, promises */
+.feature-icon {
+  display: inline-block;
+  width: 52px;
+  height: 52px;
+  padding: 13px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: rgba(47, 143, 91, 0.12);
+  color: var(--brand);
+  transition: transform 0.25s;
+}
+.card-problem .feature-icon  { background: rgba(232, 87, 126, 0.13); color: #c13a61; }
+.card-solution .feature-icon { background: rgba(242, 169, 59, 0.18); color: #b86e0b; }
+.step .feature-icon { display: block; margin: 4px auto 12px; }
+.step:nth-child(1) .feature-icon { background: rgba(232, 87, 126, 0.13); color: #c13a61; }
+.step:nth-child(2) .feature-icon { background: rgba(242, 169, 59, 0.18); color: #b86e0b; }
+.explore-food  .feature-icon { background: rgba(242, 169, 59, 0.18); color: #b86e0b; }
+.explore-chef  .feature-icon { background: rgba(232, 87, 126, 0.13); color: #c13a61; }
+.explore-shops .feature-icon { background: rgba(42, 167, 201, 0.14); color: #1d7c96; }
+.explore-card.seen .feature-icon { opacity: 0.7; }
+.card:hover .feature-icon,
+.step:hover .feature-icon,
+.explore-card:hover .feature-icon { transform: translateY(-3px) rotate(-5deg); }
+.card:hover .card-emoji, .step:hover .step-emoji { animation: none; }
+
+.promise .feature-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  margin: 0;
+  border-radius: 12px;
+}
+
+/* Number cards on the public pages stay centred */
+main:not(.dashboard) .stat-icon { display: block; margin: 0 auto 10px; }
+
+/* Headings with a small icon square */
+h2:has(> .h-icon) { display: flex; align-items: center; gap: 12px; }
+.keep-exploring h2:has(> .h-icon) { justify-content: center; }
+
+/* Small icons next to words */
+.pill-icon, .li-icon, .btn-icon, .inline-icon, .banner-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+}
+.btn-icon { margin-right: 8px; }
+.inline-icon { margin-right: 6px; }
+.banner-icon { width: 1em; height: 1em; margin-right: 10px; vertical-align: -0.1em; }
+.guest-label { display: inline-flex; align-items: center; }
+
+.pills li { display: inline-flex; align-items: center; gap: 8px; }
+.pills li:nth-child(1) .pill-icon { color: #c13a61; }
+.pills li:nth-child(2) .pill-icon { color: #b86e0b; }
+.pills li:nth-child(3) .pill-icon { color: #1d7c96; }
+
+/* Icon on the left, the whole sentence stays together on the right */
+.check-list li, .shop-benefits li { position: relative; padding-left: 46px; }
+.li-icon {
+  position: absolute;
+  left: 14px;
+  top: 11px;
+  width: 20px;
+  height: 20px;
+  color: var(--brand);
+}
+
+/* "What AI can get wrong": a small pink dot instead of an emoji */
+.limit-list li { padding-left: 36px; }
+.limit-list li::before {
+  content: "";
+  top: calc(10px + 0.55em);
+  left: 16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pink);
 }

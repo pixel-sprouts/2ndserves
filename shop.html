@@ -23,12 +23,12 @@
   </header>
 
   <main class="dashboard">
-    <h1 class="page-title title-sky"><span class="page-emoji" aria-hidden="true">🏪</span> <span class="shop-title">My shop</span></h1>
+    <h1 class="page-title title-sky"><span class="page-icon" data-icon="store" aria-hidden="true"></span><span class="shop-title">My shop</span></h1>
     <p class="muted shop-subtitle"></p>
 
     <!-- NOT A SELLER YET: type the invite code -->
     <section class="panel join-panel" hidden>
-      <h2>Join your shop</h2>
+      <h2><span class="h-icon" data-icon="store" aria-hidden="true"></span>Join your shop</h2>
       <p>Type the invite code that 2ndServes gave your shop. Then you can list your shop's leftover food.</p>
       <form class="app-form inline-form join-form" novalidate>
         <label>Invite code
@@ -45,26 +45,26 @@
     <div class="seller-area" hidden>
       <!-- TIER AND NUMBERS -->
       <section class="panel" data-panel="overview">
-        <h2>Our shop's tier</h2>
+        <h2><span class="h-icon" data-icon="award" aria-hidden="true"></span>Our shop's tier</h2>
         <div class="tier-box"></div>
         <div class="stats shop-stats">
           <div class="stat">
-            <p class="stat-emoji" aria-hidden="true">🍱</p>
+            <span class="stat-icon" data-icon="box" aria-hidden="true"></span>
             <p class="stat-number" data-stat="items">0</p>
             <p class="stat-label">items rescued</p>
           </div>
           <div class="stat">
-            <p class="stat-emoji" aria-hidden="true">⚖️</p>
+            <span class="stat-icon" data-icon="scale" aria-hidden="true"></span>
             <p class="stat-number" data-stat="kg" data-decimals="1" data-suffix=" kg">0 kg</p>
             <p class="stat-label">food saved from the bin</p>
           </div>
           <div class="stat">
-            <p class="stat-emoji" aria-hidden="true">🌏</p>
+            <span class="stat-icon" data-icon="globe" aria-hidden="true"></span>
             <p class="stat-number" data-stat="co2" data-decimals="1" data-suffix=" kg">0 kg</p>
             <p class="stat-label">CO₂ kept out of the air*</p>
           </div>
           <div class="stat">
-            <p class="stat-emoji" aria-hidden="true">💸</p>
+            <span class="stat-icon" data-icon="money" aria-hidden="true"></span>
             <p class="stat-number" data-stat="earned" data-decimals="2" data-prefix="S$">S$0.00</p>
             <p class="stat-label">earned instead of thrown away</p>
           </div>
@@ -74,14 +74,14 @@
 
       <!-- PICKUPS -->
       <section class="panel" data-panel="pickups">
-        <h2>📋 Waiting to be collected</h2>
+        <h2><span class="h-icon" data-icon="pickups" aria-hidden="true"></span>Waiting to be collected</h2>
         <p class="muted">Check the customer's pickup code, take the payment, then press "Collected".</p>
         <ul class="res-list pickup-list"></ul>
       </section>
 
       <!-- ADD FOOD -->
       <section class="panel" data-panel="add">
-        <h2>➕ List leftover food</h2>
+        <h2><span class="h-icon" data-icon="add" aria-hidden="true"></span>List leftover food</h2>
         <div class="shops-layout">
           <form class="shop-form" novalidate autocomplete="off">
             <label>What food is it?
@@ -144,19 +144,19 @@
 
       <!-- MY FOOD -->
       <section class="panel" data-panel="food">
-        <h2>🍱 Our food on 2ndServes</h2>
+        <h2><span class="h-icon" data-icon="food" aria-hidden="true"></span>Our food on 2ndServes</h2>
         <ul class="res-list product-list"></ul>
       </section>
 
       <!-- HISTORY -->
       <section class="panel" data-panel="history">
-        <h2>📜 Recently finished</h2>
+        <h2><span class="h-icon" data-icon="history" aria-hidden="true"></span>Recently finished</h2>
         <ul class="res-list history-list"></ul>
       </section>
 
       <!-- PASSWORD -->
       <section class="panel" data-panel="password">
-        <h2>🔑 My password</h2>
+        <h2><span class="h-icon" data-icon="password" aria-hidden="true"></span>My password</h2>
         <form class="app-form password-form" novalidate>
           <label>Old password
             <input name="oldPassword" type="password" required maxlength="30" autocomplete="current-password">

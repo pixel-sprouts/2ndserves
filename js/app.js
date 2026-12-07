@@ -230,9 +230,10 @@ function drawAccountLinks() {
   if (!me) {
     // Guest: anyone can look around; logging in is only needed to reserve or sell
     area.innerHTML = `
-      <span class="hello guest-label">👀 Guest</span>
+      <span class="hello guest-label"><span class="inline-icon" data-icon="user"></span>Guest</span>
       <a class="login-link" href="login.html" ${currentPage === "login.html" ? `aria-current="page"` : ""}>Log in</a>
     `;
+    fillIcons(area);
     return;
   }
 
@@ -273,10 +274,10 @@ function setUpPasswordForm() {
 // bottom some big buttons to the other pages, with the next one marked
 // "Next stop", like going to the next slide.
 const SITE_PAGES = [
-  { href: "food.html",     emoji: "🛍️", title: "Tonight's food", text: "Reserve good food at a lower price", style: "explore-food" },
-  { href: "chef.html",     emoji: "👩‍🍳", title: "Leftover Chef",  text: "Get recipe ideas for your food",     style: "explore-chef" },
-  { href: "shops.html",    emoji: "🏪", title: "For shops",      text: "Top food savers, and how to join",   style: "explore-shops" },
-  { href: "about-ai.html", emoji: "🤖", title: "How we use AI",  text: "See how AI helped, and its limits",  style: "explore-ai" },
+  { href: "food.html",     icon: "food",   title: "Tonight's food", text: "Reserve good food at a lower price", style: "explore-food" },
+  { href: "chef.html",     icon: "chef",   title: "Leftover Chef",  text: "Get recipe ideas for your food",     style: "explore-chef" },
+  { href: "shops.html",    icon: "store",  title: "For shops",      text: "Top food savers, and how to join",   style: "explore-shops" },
+  { href: "about-ai.html", icon: "bot",    title: "How we use AI",  text: "See how AI helped, and its limits",  style: "explore-ai" },
 ];
 
 // Remember which pages were seen during THIS visit (sessionStorage forgets
@@ -323,7 +324,7 @@ function drawKeepExploring() {
     return `
       <a class="explore-card ${page.style} ${seen ? "seen" : ""}" href="${page.href}">
         ${badge}
-        <span class="explore-emoji" aria-hidden="true">${page.emoji}</span>
+        <span class="feature-icon explore-icon" data-icon="${page.icon}" aria-hidden="true"></span>
         <span class="explore-title">${page.title}</span>
         <span class="explore-text">${seen ? "Want to look again? 👀" : page.text}</span>
         <span class="explore-go" aria-hidden="true">${seen ? "↺" : "→"}</span>
@@ -339,7 +340,7 @@ function drawKeepExploring() {
       <div class="explore-grid count-${others.length}">${cards}</div>
       <div class="explore-actions">
         <a class="button back-home-button" href="index.html">🏠 Back to home</a>
-        <button class="button share-button">📣 Tell a friend</button>
+        <button class="button share-button"><span class="btn-icon" data-icon="share"></span>Tell a friend</button>
       </div>
     </section>
   `);
@@ -505,10 +506,48 @@ const ICONS = {
   users:    '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.7c2.4.6 4 2.4 4 5.3"/>',
   refresh:  '<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>',
   chef:     '<path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7v-2z"/><path d="M2 11h20"/><path d="M9 7.5c0-1.2 1-1.3 1-2.5M14 7.5c0-1.2 1-1.3 1-2.5"/>',
+  box:      '<path d="M3 7.5l9-4.5 9 4.5-9 4.5-9-4.5z"/><path d="M3 7.5v9l9 4.5 9-4.5v-9"/><path d="M12 12v9"/>',
+  scale:    '<path d="M12 4v16M7 20h10"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0L5 7zM19 7l-3 6a3 3 0 0 0 6 0l-3-6z"/>',
+  globe:    '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>',
+  money:    '<rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+  meal:     '<circle cx="14" cy="12" r="7"/><circle cx="14" cy="12" r="3"/><path d="M4 3v18M2 3v4a2 2 0 0 0 4 0V3"/>',
+  award:    '<path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 21h8M10 17h4"/>',
+  shield:   '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
+  trash:    '<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/>',
+  phone:    '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  smile:    '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>',
+  cap:      '<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v5"/>',
+  megaphone:'<path d="M3 10v4h4l8 5V5l-8 5H3z"/><path d="M19 9a4 4 0 0 1 0 6"/>',
+  share:    '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>',
+  mail:     '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  search:   '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  alert:    '<path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17h.01"/>',
+  info:     '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  wifioff:  '<path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 0 1 7 0M5 12.5a10 10 0 0 1 5-2.4M19 12.5a10 10 0 0 0-2-1.4M2 9a15 15 0 0 1 4-2.5M22 9a15 15 0 0 0-8.5-3.8M12 20h.01"/>',
+  lock:     '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  eye:      '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  tag:      '<path d="M3 12V3h9l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  heart:    '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
+  bulb:     '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+  bot:      '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 17h5"/><circle cx="12" cy="3" r="1"/>',
+  laptop:   '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+  palette:  '<path d="M12 3a9 9 0 0 0 0 18c1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>',
+  layers:   '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+  sparkle:  '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7L19 16z"/>',
+  briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',
+  check:    '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  pause:    '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
 };
 
-function icon(name) {
-  return `<svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+function icon(name, className = "side-icon") {
+  return `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+}
+
+// Anything with data-icon="box" gets that line icon drawn inside it
+function fillIcons(root = document) {
+  for (const holder of root.querySelectorAll("[data-icon]:empty")) {
+    holder.innerHTML = icon(holder.dataset.icon, "ui-icon");
+  }
 }
 
 let sideMenuViews = [];
@@ -613,6 +652,7 @@ document.addEventListener("click", (event) => {
 setUpMenu();
 drawKeepExploring();
 drawAccountLinks();
+fillIcons();
 setUpPasswordForm();
 Store.onChange(drawAccountLinks); // another tab changed a nickname, etc.
 watchReveal(document.querySelectorAll(".reveal"));

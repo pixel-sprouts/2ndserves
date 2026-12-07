@@ -23,7 +23,7 @@
   </header>
 
   <main class="dashboard">
-    <h1 class="page-title title-pink"><span class="page-emoji" aria-hidden="true">🛠️</span> Admin</h1>
+    <h1 class="page-title title-pink"><span class="page-icon" data-icon="shield" aria-hidden="true"></span>Admin</h1>
 
     <p class="panel not-admin" hidden>🔒 This page is only for the 2ndServes team.</p>
 
@@ -31,25 +31,25 @@
       <!-- Each part has data-panel="...". The side menu (js/app.js) shows one part at a time. -->
       <!-- TOTALS -->
       <section class="panel" data-panel="overview">
-        <h2>2ndServes so far</h2>
+        <h2><span class="h-icon" data-icon="overview" aria-hidden="true"></span>2ndServes so far</h2>
         <div class="stats admin-stats">
           <div class="stat">
-            <p class="stat-emoji" aria-hidden="true">🏪</p>
+            <span class="stat-icon" data-icon="store" aria-hidden="true"></span>
             <p class="stat-number" data-stat="shops">0</p>
             <p class="stat-label">shops</p>
           </div>
           <div class="stat">
-            <p class="stat-emoji" aria-hidden="true">🙋</p>
+            <span class="stat-icon" data-icon="users" aria-hidden="true"></span>
             <p class="stat-number" data-stat="buyers">0</p>
             <p class="stat-label">buyers</p>
           </div>
           <div class="stat">
-            <p class="stat-emoji" aria-hidden="true">⚖️</p>
+            <span class="stat-icon" data-icon="scale" aria-hidden="true"></span>
             <p class="stat-number" data-stat="kg" data-decimals="1" data-suffix=" kg">0 kg</p>
             <p class="stat-label">food saved</p>
           </div>
           <div class="stat">
-            <p class="stat-emoji" aria-hidden="true">🍽️</p>
+            <span class="stat-icon" data-icon="meal" aria-hidden="true"></span>
             <p class="stat-number" data-stat="meals">0</p>
             <p class="stat-label">free meals to donate</p>
           </div>
@@ -58,7 +58,7 @@
 
       <!-- ADD A SHOP -->
       <section class="panel" data-panel="add">
-        <h2>➕ Add a shop</h2>
+        <h2><span class="h-icon" data-icon="add" aria-hidden="true"></span>Add a shop</h2>
         <p class="muted">You'll get an invite code. Give it to someone at the shop: they type it when they sign up, and become that shop's seller.</p>
         <form class="app-form add-shop-form" novalidate autocomplete="off">
           <div class="form-row">
@@ -80,7 +80,7 @@
 
       <!-- SHOPS -->
       <section class="panel" data-panel="shops">
-        <h2>🏪 Shops</h2>
+        <h2><span class="h-icon" data-icon="store" aria-hidden="true"></span>Shops</h2>
         <div class="table-wrap">
           <table class="data-table shop-table">
             <thead>
@@ -93,7 +93,7 @@
 
       <!-- PEOPLE -->
       <section class="panel" data-panel="people">
-        <h2>🙋 People</h2>
+        <h2><span class="h-icon" data-icon="users" aria-hidden="true"></span>People</h2>
         <div class="table-wrap">
           <table class="data-table people-table">
             <thead>
@@ -106,7 +106,7 @@
 
       <!-- DEMO -->
       <section class="panel" data-panel="demo">
-        <h2>Demo data</h2>
+        <h2><span class="h-icon" data-icon="refresh" aria-hidden="true"></span>Demo data</h2>
         <p class="muted">Everything on 2ndServes is saved in this browser only. Resetting brings back the example shops, people and food (and removes anything added since).</p>
         <button class="button reset-button" type="button">🔄 Reset the demo data</button>
       </section>

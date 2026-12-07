@@ -23,37 +23,37 @@
   </header>
 
   <main class="dashboard">
-    <h1 class="page-title title-orange"><span class="page-emoji" aria-hidden="true">🌱</span> My impact</h1>
+    <h1 class="page-title title-orange"><span class="page-icon" data-icon="leaf" aria-hidden="true"></span>My impact</h1>
     <p class="muted hello-line"></p>
 
     <!-- Each part has data-panel="...". The side menu (js/app.js) shows one part at a time. -->
     <!-- LEVEL -->
     <section class="panel" data-panel="overview">
-      <h2>My level</h2>
+      <h2><span class="h-icon" data-icon="award" aria-hidden="true"></span>My level</h2>
       <div class="tier-box"></div>
     </section>
 
     <!-- NUMBERS -->
     <section class="panel impact-numbers" data-panel="overview">
-      <h2>What I've saved</h2>
+      <h2><span class="h-icon" data-icon="leaf" aria-hidden="true"></span>What I've saved</h2>
       <div class="stats">
         <div class="stat">
-          <p class="stat-emoji" aria-hidden="true">🍱</p>
+          <span class="stat-icon" data-icon="box" aria-hidden="true"></span>
           <p class="stat-number" data-stat="items">0</p>
           <p class="stat-label">items rescued</p>
         </div>
         <div class="stat">
-          <p class="stat-emoji" aria-hidden="true">⚖️</p>
+          <span class="stat-icon" data-icon="scale" aria-hidden="true"></span>
           <p class="stat-number" data-stat="kg" data-decimals="1" data-suffix=" kg">0 kg</p>
           <p class="stat-label">food saved from the bin</p>
         </div>
         <div class="stat">
-          <p class="stat-emoji" aria-hidden="true">🌏</p>
+          <span class="stat-icon" data-icon="globe" aria-hidden="true"></span>
           <p class="stat-number" data-stat="co2" data-decimals="1" data-suffix=" kg">0 kg</p>
           <p class="stat-label">CO₂ kept out of the air*</p>
         </div>
         <div class="stat">
-          <p class="stat-emoji" aria-hidden="true">💰</p>
+          <span class="stat-icon" data-icon="money" aria-hidden="true"></span>
           <p class="stat-number" data-stat="money" data-decimals="2" data-prefix="S$">S$0.00</p>
           <p class="stat-label">money I saved</p>
         </div>
@@ -72,7 +72,7 @@
 
     <!-- WAITING TO COLLECT -->
     <section class="panel" data-panel="pickups">
-      <h2>🛍️ Waiting to collect</h2>
+      <h2><span class="h-icon" data-icon="pickups" aria-hidden="true"></span>Waiting to collect</h2>
       <p class="muted">Show the pickup code at the shop, and pay when you collect your food.</p>
       <ul class="res-list waiting-list"></ul>
       <a class="button chef-link" href="chef.html">🍳 Ask Leftover Chef what to cook</a>
@@ -80,13 +80,13 @@
 
     <!-- HISTORY -->
     <section class="panel" data-panel="history">
-      <h2>📜 History</h2>
+      <h2><span class="h-icon" data-icon="history" aria-hidden="true"></span>History</h2>
       <ul class="res-list history-list"></ul>
     </section>
 
     <!-- NICKNAME -->
     <section class="panel" data-panel="account">
-      <h2>⚙️ My nickname</h2>
+      <h2><span class="h-icon" data-icon="user" aria-hidden="true"></span>My nickname</h2>
       <form class="app-form inline-form nickname-form" novalidate>
         <label>Nickname
           <input name="nickname" type="text" required maxlength="30">
@@ -98,7 +98,7 @@
 
     <!-- PASSWORD -->
     <section class="panel" data-panel="account">
-      <h2>🔑 My password</h2>
+      <h2><span class="h-icon" data-icon="password" aria-hidden="true"></span>My password</h2>
       <form class="app-form password-form" novalidate>
         <label>Old password
           <input name="oldPassword" type="password" required maxlength="30" autocomplete="current-password">

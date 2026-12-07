@@ -26,7 +26,7 @@
   <main>
     <!-- TONIGHT'S FOOD — the cards are made by js/food.js from the database -->
     <section id="food" class="food">
-      <h1 class="page-title title-orange"><span class="page-emoji" aria-hidden="true">🛍️</span> Tonight's food</h1>
+      <h1 class="page-title title-orange"><span class="page-icon" data-icon="food" aria-hidden="true"></span>Tonight's food</h1>
       <p class="muted reveal">Good food from local shops, at a lower price. Reserve it, then pay and collect at the shop before it closes!</p>
 
       <div class="filters reveal" role="group" aria-label="Filter by shop type">
@@ -34,13 +34,13 @@
         <button class="filter active" data-category="all" aria-pressed="true">All</button>
       </div>
 
-      <p class="login-hint" hidden>👋 <a href="login.html?next=food.html">Log in or sign up</a> to reserve food. It's free!</p>
+      <p class="login-hint" hidden><span class="inline-icon" data-icon="user" aria-hidden="true"></span><a href="login.html?next=food.html">Log in or sign up</a> to reserve food. It's free!</p>
 
       <div id="food-grid" class="food-grid" aria-live="polite">
         <p class="loading">Loading tonight's food…</p>
       </div>
 
-      <p class="demo-note">🧪 Demo: these shops and prices are pretend, to show how 2ndServes works.</p>
+      <p class="demo-note"><span class="inline-icon" data-icon="info" aria-hidden="true"></span>Demo: these shops and prices are pretend, to show how 2ndServes works.</p>
     </section>
 
     <!-- EVERYONE'S IMPACT — numbers are filled in by js/food.js -->
@@ -50,29 +50,29 @@
 
       <div class="stats">
         <div class="stat reveal">
-          <p class="stat-emoji" aria-hidden="true">🍱</p>
+          <span class="stat-icon" data-icon="box" aria-hidden="true"></span>
           <p class="stat-number" data-stat="items">0</p>
           <p class="stat-label">items rescued</p>
         </div>
         <div class="stat reveal">
-          <p class="stat-emoji" aria-hidden="true">⚖️</p>
+          <span class="stat-icon" data-icon="scale" aria-hidden="true"></span>
           <p class="stat-number" data-stat="kg" data-decimals="1" data-suffix=" kg">0 kg</p>
           <p class="stat-label">food saved from the bin</p>
         </div>
         <div class="stat reveal">
-          <p class="stat-emoji" aria-hidden="true">🌏</p>
+          <span class="stat-icon" data-icon="globe" aria-hidden="true"></span>
           <p class="stat-number" data-stat="co2" data-decimals="1" data-suffix=" kg">0 kg</p>
           <p class="stat-label">CO₂ kept out of the air*</p>
         </div>
         <div class="stat reveal">
-          <p class="stat-emoji" aria-hidden="true">🍽️</p>
+          <span class="stat-icon" data-icon="meal" aria-hidden="true"></span>
           <p class="stat-number" data-stat="meals">0</p>
           <p class="stat-label">free meals donated</p>
         </div>
       </div>
 
       <p class="car-line reveal"></p>
-      <p class="my-impact-link reveal" hidden>🌱 <a href="me.html">See your own impact and level →</a></p>
+      <p class="my-impact-link reveal" hidden><span class="inline-icon" data-icon="leaf" aria-hidden="true"></span><a href="me.html">See your own impact and level →</a></p>
 
       <p class="demo-note">* An estimate: about 2.5 kg of CO₂ for every 1 kg of food that isn't wasted.</p>
     </section>
