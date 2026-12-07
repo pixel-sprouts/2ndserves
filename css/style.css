@@ -2020,3 +2020,32 @@ h2:has(> .h-icon) { display: flex; align-items: center; gap: 12px; }
   0%, 60% { transform: translateX(-100%); }
   100%    { transform: translateX(100%); }
 }
+
+/* ===== Tier colours, round 2: more like real metals =====
+   (only colours change here; the words stay the same) */
+.tier-seedling { --metal-1: #f6d7b8; --metal-mid: #d9a06a; --metal-2: #f0c49a; --metal-edge: #9c5f2a; --metal-text: #5a3311; }   /* bronze */
+.tier-sprout   { --metal-1: #eef0f3; --metal-mid: #b4bcc6; --metal-2: #dde2e8; --metal-edge: #7b8794; --metal-text: #2f3a46; }   /* silver */
+.tier-tree     { --metal-1: #fff3c4; --metal-mid: #e9bd3a; --metal-2: #fbe089; --metal-edge: #a87c06; --metal-text: #4f3800; }   /* gold */
+.tier-forest   { --metal-1: #ffffff; --metal-mid: #e2e1de; --metal-2: #f7f6f4; --metal-edge: #6d6c69; --metal-text: #2b2a28; }   /* platinum */
+
+/* A metal look: light, then a darker band in the middle, then light again */
+.tier-badge[class*="tier-"],
+.tier-steps li[class*="tier-"],
+.tier-legend li[class*="tier-"] {
+  background: linear-gradient(135deg, var(--metal-1) 0%, var(--metal-mid) 48%, var(--metal-2) 100%);
+  border-color: var(--metal-edge);
+  color: var(--metal-text);
+}
+/* Platinum: a cool, bright shine on top */
+.tier-badge.tier-forest,
+.tier-steps li.tier-forest,
+.tier-legend li.tier-forest {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 40%),
+    linear-gradient(135deg, #fdfdfd 0%, #d9dade 45%, #f3f3f1 70%, #c8c9cc 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Not reached yet: only a little faded (no blur look), dashed edge, no shine */
+.tier-steps li.locked { opacity: 0.78; filter: saturate(0.8); }
+.tier-steps li.locked.tier-forest::before { display: none; }
