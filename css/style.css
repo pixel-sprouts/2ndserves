@@ -2049,3 +2049,55 @@ h2:has(> .h-icon) { display: flex; align-items: center; gap: 12px; }
 /* Not reached yet: only a little faded (no blur look), dashed edge, no shine */
 .tier-steps li.locked { opacity: 0.78; filter: saturate(0.8); }
 .tier-steps li.locked.tier-forest::before { display: none; }
+
+/* Platinum shine, round 3: the shine now moves BEHIND the words
+   (before, it slid over the text and made it look blurry for a moment) */
+.tier-forest::before { display: none; }
+.tier-badge.tier-forest,
+.tier-steps li.tier-forest,
+.tier-legend li.tier-forest {
+  background:
+    linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.85) 50%, transparent 60%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 40%),
+    linear-gradient(135deg, #fdfdfd 0%, #d9dade 45%, #f3f3f1 70%, #c8c9cc 100%);
+  background-size: 300% 100%, 100% 100%, 100% 100%;
+  background-position: 100% 0, 0 0, 0 0;
+  animation: platinum-shine 4s ease-in-out infinite;
+}
+@keyframes platinum-shine {
+  0%, 55% { background-position: 100% 0, 0 0, 0 0; }
+  100%    { background-position: 0% 0, 0 0, 0 0; }
+}
+/* No shine until it's reached */
+.tier-steps li.locked.tier-forest { animation: none; }
+
+/* ===== Tier colours, round 4 (only colours, the names stay the same) =====
+   Seedling = junior (fresh green), Sprout = bronze, Tree = silver, Forest = gold */
+.tier-seedling { --metal-1: #effaf2; --metal-mid: #b5e2c3; --metal-2: #dcf3e3; --metal-edge: #3f8f5e; --metal-text: #1d4a30; }   /* junior */
+.tier-sprout   { --metal-1: #f6d7b8; --metal-mid: #d9a06a; --metal-2: #f0c49a; --metal-edge: #9c5f2a; --metal-text: #5a3311; }   /* bronze */
+.tier-tree     { --metal-1: #eef0f3; --metal-mid: #b4bcc6; --metal-2: #dde2e8; --metal-edge: #7b8794; --metal-text: #2f3a46; }   /* silver */
+.tier-forest   { --metal-1: #fff3c4; --metal-mid: #e9bd3a; --metal-2: #fbe089; --metal-edge: #a87c06; --metal-text: #4f3800; }   /* gold */
+
+/* Gold (Forest) keeps the moving shine, behind the words */
+.tier-badge.tier-forest,
+.tier-steps li.tier-forest,
+.tier-legend li.tier-forest {
+  background:
+    linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.75) 50%, transparent 60%),
+    linear-gradient(135deg, var(--metal-1) 0%, var(--metal-mid) 48%, var(--metal-2) 100%);
+  background-size: 300% 100%, 100% 100%;
+  background-position: 100% 0, 0 0;
+  box-shadow: none;
+  animation: gold-shine 4s ease-in-out infinite;
+}
+@keyframes gold-shine {
+  0%, 55% { background-position: 100% 0, 0 0; }
+  100%    { background-position: 0% 0, 0 0; }
+}
+.tier-steps li.locked.tier-forest { animation: none; }
+.tier-steps li.current.tier-forest {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8), 0 8px 20px rgba(31, 42, 36, 0.15);
+}
+
+/* All tiers bright: a tier not reached yet only gets a dashed border, no fading */
+.tier-steps li.locked { opacity: 1; filter: none; border-style: dashed; }
