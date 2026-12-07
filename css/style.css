@@ -1922,3 +1922,20 @@ h2:has(> .h-icon) { display: flex; align-items: center; gap: 12px; }
   border-radius: 50%;
   background: var(--pink);
 }
+
+/* ===== Side menu on every page ===== */
+.side-title { color: var(--text); text-decoration: none; }   /* the "2S" square goes Home */
+
+/* Long names on computers, short names in the phone bar */
+.label-short { display: none; }
+@media (max-width: 760px) {
+  .side-menu .label-long  { display: none; }
+  .side-menu .label-short { display: inline; }
+}
+
+/* On computers the page links live in the side menu, so the top bar
+   only keeps the logo and the log in / account part */
+@media (min-width: 761px) {
+  body:has(.site-menu) .site-nav > a { display: none; }
+  body:has(.site-menu) .site-nav .account-area { border-left: 0; margin-left: 0; padding-left: 0; }
+}

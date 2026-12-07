@@ -552,35 +552,38 @@ function fillIcons(root = document) {
 
 let sideMenuViews = [];
 
-function drawSideMenu({ title, views, links = [] }) {
+// One item in the menu. "short" is a shorter name for the phone bar.
+function sideItemHTML(item) {
+  const isView = Boolean(item.id);
+  const href = isView ? `#${item.id}` : item.href;
+  const current = !isView && item.href === currentPage ? `aria-current="page"` : "";
+  return `
+    <li>
+      <a class="side-item" href="${href}" ${current}
+         ${isView ? `data-view="${item.id}"` : ""} ${item.action ? `data-action="${item.action}"` : ""}>
+        ${icon(item.icon)}
+        <span class="side-label">
+          <span class="label-long">${item.label}</span><span class="label-short">${item.short || item.label}</span>
+        </span>
+        ${isView ? `<span class="side-badge" data-badge="${item.id}" hidden></span>` : ""}
+      </a>
+    </li>`;
+}
+
+// views = parts of this page (dashboards), pages = links to other pages,
+// links = the group at the bottom (Home, Log out...)
+function drawSideMenu({ title, views = [], pages = [], links = [], kind = "dashboard" }) {
   if (document.querySelector(".side-menu")) return;
   sideMenuViews = views.map((view) => view.id);
 
-  const viewItems = views.map((view) => `
-    <li>
-      <a class="side-item" href="#${view.id}" data-view="${view.id}">
-        ${icon(view.icon)}
-        <span class="side-label">${view.label}</span>
-        <span class="side-badge" data-badge="${view.id}" hidden></span>
-      </a>
-    </li>`).join("");
-
-  const linkItems = links.map((link) => `
-    <li>
-      <a class="side-item" href="${link.href}" ${link.action ? `data-action="${link.action}"` : ""}>
-        ${icon(link.icon)}
-        <span class="side-label">${link.label}</span>
-      </a>
-    </li>`).join("");
-
   document.body.insertAdjacentHTML("afterbegin", `
-    <nav class="side-menu" aria-label="${escapeHTML(title)} menu">
-      <p class="side-title">
+    <nav class="side-menu ${kind}-menu" aria-label="${escapeHTML(title)} menu">
+      <a class="side-title" href="index.html">
         <span class="side-title-icon" aria-hidden="true">2S</span>
         <span class="side-label">${escapeHTML(title)}</span>
-      </p>
-      <ul class="side-list">${viewItems}</ul>
-      <ul class="side-list side-bottom">${linkItems}</ul>
+      </a>
+      <ul class="side-list">${[...views, ...pages].map(sideItemHTML).join("")}</ul>
+      <ul class="side-list side-bottom">${links.map(sideItemHTML).join("")}</ul>
     </nav>
   `);
   document.body.classList.add("has-side-menu");
@@ -596,6 +599,37 @@ function drawSideMenu({ title, views, links = [] }) {
   }
 
   showView();
+}
+
+// The same kind of menu on the normal pages (Home, Tonight's food...):
+// the site's pages at the top, and log in / your own page / log out at the bottom.
+const ROLE_PAGES = {
+  buyer:  { href: "me.html",    icon: "leaf",   label: "My impact" },
+  seller: { href: "shop.html",  icon: "store",  label: "My shop" },
+  admin:  { href: "admin.html", icon: "shield", label: "Admin" },
+};
+
+function drawSiteMenu() {
+  if (document.querySelector("main.dashboard")) return; // dashboards have their own menu
+  document.querySelector(".site-menu")?.remove();
+
+  const me = Store.me();
+  const links = me
+    ? [ROLE_PAGES[me.role], { href: "#", icon: "logout", label: "Log out", action: "logout" }]
+    : [{ href: "login.html", icon: "user", label: "Log in" }];
+
+  drawSideMenu({
+    kind: "site",
+    title: "2ndServes",
+    pages: [
+      { href: "index.html",    icon: "home", label: "Home",           short: "Home" },
+      { href: "food.html",     icon: "food", label: "Tonight's food", short: "Food" },
+      { href: "chef.html",     icon: "chef", label: "Leftover Chef",  short: "Chef" },
+      { href: "shops.html",    icon: "store", label: "For shops",     short: "Shops" },
+      { href: "about-ai.html", icon: "bot",  label: "How we use AI",  short: "AI" },
+    ],
+    links,
+  });
 }
 
 function removeSideMenu() {
@@ -652,7 +686,9 @@ document.addEventListener("click", (event) => {
 setUpMenu();
 drawKeepExploring();
 drawAccountLinks();
+drawSiteMenu();
 fillIcons();
 setUpPasswordForm();
 Store.onChange(drawAccountLinks); // another tab changed a nickname, etc.
+Store.onChange(drawSiteMenu);     // logged in or out in another tab
 watchReveal(document.querySelectorAll(".reveal"));
