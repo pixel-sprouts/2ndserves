@@ -14,19 +14,8 @@
   --radius: 14px;
   --max-width: 1080px;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141a17;
-    --surface: #1d2521;
-    --text: #eef3ef;
-    --muted: #a7b5ad;
-    --brand: #4fbf83;
-    --brand-dark: #3a9e69;
-    --border: #2d3832;
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  }
+  /* Always light, even when the computer or Chrome is in dark mode */
+  color-scheme: only light;
 }
 
 * { box-sizing: border-box; }
@@ -423,10 +412,6 @@ section { padding: 48px 0; }
 @keyframes pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(232, 87, 126, 0.35); }
   50%      { box-shadow: 0 0 0 6px rgba(232, 87, 126, 0); }
-}
-@media (prefers-color-scheme: dark) {
-  .countdown-soon { color: #7fd3ea; }
-  .countdown-now  { color: #ff9bb6; }
 }
 
 .my-count {
