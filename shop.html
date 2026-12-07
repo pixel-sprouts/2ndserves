@@ -41,9 +41,10 @@
 
     <p class="panel admin-note" hidden>🛠️ You're an admin. Shops are managed on the <a href="admin.html">Admin page</a>.</p>
 
+    <!-- Each part has data-panel="...". The side menu (js/app.js) shows one part at a time. -->
     <div class="seller-area" hidden>
       <!-- TIER AND NUMBERS -->
-      <section class="panel">
+      <section class="panel" data-panel="overview">
         <h2>Our shop's tier</h2>
         <div class="tier-box"></div>
         <div class="stats shop-stats">
@@ -72,14 +73,14 @@
       </section>
 
       <!-- PICKUPS -->
-      <section class="panel">
+      <section class="panel" data-panel="pickups">
         <h2>📋 Waiting to be collected</h2>
         <p class="muted">Check the customer's pickup code, take the payment, then press "Collected".</p>
         <ul class="res-list pickup-list"></ul>
       </section>
 
       <!-- ADD FOOD -->
-      <section class="panel">
+      <section class="panel" data-panel="add">
         <h2>➕ List leftover food</h2>
         <div class="shops-layout">
           <form class="shop-form" novalidate autocomplete="off">
@@ -142,19 +143,19 @@
       </section>
 
       <!-- MY FOOD -->
-      <section class="panel">
+      <section class="panel" data-panel="food">
         <h2>🍱 Our food on 2ndServes</h2>
         <ul class="res-list product-list"></ul>
       </section>
 
       <!-- HISTORY -->
-      <section class="panel">
+      <section class="panel" data-panel="history">
         <h2>📜 Recently finished</h2>
         <ul class="res-list history-list"></ul>
       </section>
 
       <!-- PASSWORD -->
-      <section class="panel">
+      <section class="panel" data-panel="password">
         <h2>🔑 My password</h2>
         <form class="app-form password-form" novalidate>
           <label>Old password

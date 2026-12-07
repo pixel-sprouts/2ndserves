@@ -26,14 +26,15 @@
     <h1 class="page-title title-orange"><span class="page-emoji" aria-hidden="true">🌱</span> My impact</h1>
     <p class="muted hello-line"></p>
 
+    <!-- Each part has data-panel="...". The side menu (js/app.js) shows one part at a time. -->
     <!-- LEVEL -->
-    <section class="panel">
+    <section class="panel" data-panel="overview">
       <h2>My level</h2>
       <div class="tier-box"></div>
     </section>
 
     <!-- NUMBERS -->
-    <section class="panel impact-numbers">
+    <section class="panel impact-numbers" data-panel="overview">
       <h2>What I've saved</h2>
       <div class="stats">
         <div class="stat">
@@ -70,7 +71,7 @@
     </section>
 
     <!-- WAITING TO COLLECT -->
-    <section class="panel">
+    <section class="panel" data-panel="pickups">
       <h2>🛍️ Waiting to collect</h2>
       <p class="muted">Show the pickup code at the shop, and pay when you collect your food.</p>
       <ul class="res-list waiting-list"></ul>
@@ -78,13 +79,13 @@
     </section>
 
     <!-- HISTORY -->
-    <section class="panel">
+    <section class="panel" data-panel="history">
       <h2>📜 History</h2>
       <ul class="res-list history-list"></ul>
     </section>
 
     <!-- NICKNAME -->
-    <section class="panel">
+    <section class="panel" data-panel="account">
       <h2>⚙️ My nickname</h2>
       <form class="app-form inline-form nickname-form" novalidate>
         <label>Nickname
@@ -96,7 +97,7 @@
     </section>
 
     <!-- PASSWORD -->
-    <section class="panel">
+    <section class="panel" data-panel="account">
       <h2>🔑 My password</h2>
       <form class="app-form password-form" novalidate>
         <label>Old password

@@ -111,6 +111,24 @@
   // ===== Start =====
   if (me.role === "admin") {
     document.querySelector(".admin-area").hidden = false;
+
+    // Side menu (see drawSideMenu in js/app.js)
+    drawSideMenu({
+      title: "Admin",
+      views: [
+        { id: "overview", icon: "overview", label: "Overview" },
+        { id: "add",      icon: "add",      label: "Add a shop" },
+        { id: "shops",    icon: "store",    label: "Shops" },
+        { id: "people",   icon: "users",    label: "People" },
+        { id: "demo",     icon: "refresh",  label: "Demo data" },
+      ],
+      links: [
+        { href: "food.html",  icon: "food",   label: "Tonight's food" },
+        { href: "index.html", icon: "home",   label: "Home" },
+        { href: "#",          icon: "logout", label: "Log out", action: "logout" },
+      ],
+    });
+
     draw();
     Store.onChange(draw);
   } else {

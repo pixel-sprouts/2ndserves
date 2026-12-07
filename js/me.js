@@ -59,6 +59,9 @@
         </li>`).join("")
       : `<li class="muted">Nothing to collect right now. <a href="food.html">Find tonight's food →</a></li>`;
 
+    // Pink number on "To collect" in the side menu
+    setSideBadge("pickups", waiting.length);
+
     // History
     const done = reservations.filter((r) => r.status !== "reserved");
     historyList.innerHTML = done.length
@@ -108,6 +111,23 @@
     showToast("✅ Nickname saved!");
     drawAccountLinks();
     draw();
+  });
+
+  // ===== Side menu (see drawSideMenu in js/app.js) =====
+  drawSideMenu({
+    title: "My impact",
+    views: [
+      { id: "overview", icon: "leaf",    label: "My impact" },
+      { id: "pickups",  icon: "pickups", label: "To collect" },
+      { id: "history",  icon: "history", label: "History" },
+      { id: "account",  icon: "user",    label: "Account" },
+    ],
+    links: [
+      { href: "food.html",  icon: "store",  label: "Tonight's food" },
+      { href: "chef.html",  icon: "chef",   label: "Leftover Chef" },
+      { href: "index.html", icon: "home",   label: "Home" },
+      { href: "#",          icon: "logout", label: "Log out", action: "logout" },
+    ],
   });
 
   draw();

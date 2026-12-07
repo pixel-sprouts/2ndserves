@@ -476,6 +476,139 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 3500);
 }
 
+// ===== Side menu for dashboards (like Cloudflare) =====
+// A slim bar of icons on the left. Move the mouse over it and it slides open
+// to show the names. Each item shows one part of the page at a time.
+// On phones it becomes a bar at the bottom of the screen.
+//
+// Use it from a page script, for example:
+//   drawSideMenu({
+//     title: "My shop",
+//     views: [{ id: "overview", icon: "overview", label: "Overview" }, ...],
+//     links: [{ href: "index.html", icon: "home", label: "Home" }, ...],
+//   });
+// and give each part of the page a matching  data-panel="overview".
+
+// Simple line icons (24 × 24), drawn with SVG paths
+const ICONS = {
+  overview: '<path d="M3 3v18h18"/><path d="M8 16v-3M13 16V9M18 16V6"/>',
+  pickups:  '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 13l2 2 4-4"/>',
+  add:      '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  food:     '<path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  history:  '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  password: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2"/>',
+  store:    '<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9M3 9h18"/><path d="M10 20v-5h4v5"/>',
+  home:     '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  logout:   '<path d="M10 4H5v16h5"/><path d="M15 8l4 4-4 4"/><path d="M19 12H9"/>',
+  leaf:     '<path d="M5 20c0-9 6-15 15-15 0 9-6 15-14 15"/><path d="M5 20l8-8"/>',
+  user:     '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
+  users:    '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.7c2.4.6 4 2.4 4 5.3"/>',
+  refresh:  '<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>',
+  chef:     '<path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7v-2z"/><path d="M2 11h20"/><path d="M9 7.5c0-1.2 1-1.3 1-2.5M14 7.5c0-1.2 1-1.3 1-2.5"/>',
+};
+
+function icon(name) {
+  return `<svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+}
+
+let sideMenuViews = [];
+
+function drawSideMenu({ title, views, links = [] }) {
+  if (document.querySelector(".side-menu")) return;
+  sideMenuViews = views.map((view) => view.id);
+
+  const viewItems = views.map((view) => `
+    <li>
+      <a class="side-item" href="#${view.id}" data-view="${view.id}">
+        ${icon(view.icon)}
+        <span class="side-label">${view.label}</span>
+        <span class="side-badge" data-badge="${view.id}" hidden></span>
+      </a>
+    </li>`).join("");
+
+  const linkItems = links.map((link) => `
+    <li>
+      <a class="side-item" href="${link.href}" ${link.action ? `data-action="${link.action}"` : ""}>
+        ${icon(link.icon)}
+        <span class="side-label">${link.label}</span>
+      </a>
+    </li>`).join("");
+
+  document.body.insertAdjacentHTML("afterbegin", `
+    <nav class="side-menu" aria-label="${escapeHTML(title)} menu">
+      <p class="side-title">
+        <span class="side-title-icon" aria-hidden="true">2S</span>
+        <span class="side-label">${escapeHTML(title)}</span>
+      </p>
+      <ul class="side-list">${viewItems}</ul>
+      <ul class="side-list side-bottom">${linkItems}</ul>
+    </nav>
+  `);
+  document.body.classList.add("has-side-menu");
+
+  // Log out button in the menu
+  const logout = document.querySelector('.side-menu [data-action="logout"]');
+  if (logout) {
+    logout.addEventListener("click", (event) => {
+      event.preventDefault();
+      Store.logOut();
+      location.href = "index.html";
+    });
+  }
+
+  showView();
+}
+
+function removeSideMenu() {
+  document.querySelector(".side-menu")?.remove();
+  document.body.classList.remove("has-side-menu");
+  for (const panel of document.querySelectorAll("[data-panel]")) panel.hidden = false;
+  sideMenuViews = [];
+}
+
+// Show only the part of the page that matches the address, e.g. shop.html#pickups
+function showView() {
+  if (!sideMenuViews.length) return;
+  const wanted = location.hash.slice(1);
+  const id = sideMenuViews.includes(wanted) ? wanted : sideMenuViews[0];
+
+  for (const panel of document.querySelectorAll("[data-panel]")) {
+    panel.hidden = panel.dataset.panel !== id;
+  }
+  for (const item of document.querySelectorAll(".side-menu [data-view]")) {
+    if (item.dataset.view === id) item.setAttribute("aria-current", "page");
+    else item.removeAttribute("aria-current");
+  }
+}
+
+// A little pink number on a menu item, e.g. how many pickups are waiting
+function setSideBadge(id, count) {
+  const badge = document.querySelector(`.side-badge[data-badge="${id}"]`);
+  if (!badge) return;
+  badge.textContent = count > 9 ? "9+" : count;
+  badge.hidden = !count;
+}
+
+// Clicking a menu item changes the address (#pickups), which changes the view.
+// The browser's Back button goes back to the last view, too.
+window.addEventListener("hashchange", () => {
+  if (!sideMenuViews.length) return;
+  // After a mouse click the menu closes again (the mouse has moved away)
+  if (document.activeElement?.closest(".side-menu") && !document.activeElement.matches(":focus-visible")) {
+    document.activeElement.blur();
+  }
+  showView();
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+});
+
+// Any button with data-go="pickups" jumps to that view
+document.addEventListener("click", (event) => {
+  const goButton = event.target.closest("[data-go]");
+  if (!goButton || !sideMenuViews.length) return;
+  event.preventDefault();
+  location.hash = goButton.dataset.go;
+});
+
 // ===== Start =====
 setUpMenu();
 drawKeepExploring();

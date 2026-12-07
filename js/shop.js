@@ -116,9 +116,32 @@
             </div>
           </div>
         </li>`).join("")
-      : `<li class="muted">You haven't listed any food yet. Use the form above!</li>`;
+      : `<li class="muted">You haven't listed any food yet. <button class="link-button" data-go="add">➕ List food now</button></li>`;
+
+    // Pink number on "Pickups" in the side menu
+    setSideBadge("pickups", waiting.length);
 
     updatePreview(shop);
+  }
+
+  // ===== Side menu (see drawSideMenu in js/app.js) =====
+  function drawSellerMenu() {
+    drawSideMenu({
+      title: "My shop",
+      views: [
+        { id: "overview", icon: "overview", label: "Overview" },
+        { id: "pickups",  icon: "pickups",  label: "Pickups" },
+        { id: "add",      icon: "add",      label: "List food" },
+        { id: "food",     icon: "food",     label: "Our food" },
+        { id: "history",  icon: "history",  label: "History" },
+        { id: "password", icon: "password", label: "Password" },
+      ],
+      links: [
+        { href: "food.html",  icon: "store",  label: "Tonight's food" },
+        { href: "index.html", icon: "home",   label: "Home" },
+        { href: "#",          icon: "logout", label: "Log out", action: "logout" },
+      ],
+    });
   }
 
   // ===== Buttons in the lists =====
@@ -226,7 +249,12 @@
     document.querySelector(".admin-note").hidden = me.role !== "admin";
     document.querySelector(".join-panel").hidden = me.role !== "buyer";
     drawAccountLinks();
-    if (me.role === "seller") draw();
+    if (me.role === "seller") {
+      drawSellerMenu();
+      draw();
+    } else {
+      removeSideMenu(); // e.g. an admin took away the seller role
+    }
   }
 
   start();
