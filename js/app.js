@@ -682,7 +682,25 @@ document.addEventListener("click", (event) => {
   location.hash = goButton.dataset.go;
 });
 
+// ===== Reading progress bar =====
+// A thin colourful line at the very top that fills up as you scroll down.
+function setUpScrollProgress() {
+  document.body.insertAdjacentHTML("afterbegin", `<div class="scroll-progress" aria-hidden="true"></div>`);
+  const bar = document.querySelector(".scroll-progress");
+  let waiting = false;
+  function update() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    waiting = false;
+  }
+  addEventListener("scroll", () => {
+    if (!waiting) { waiting = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+}
+
 // ===== Start =====
+setUpScrollProgress();
 setUpMenu();
 drawKeepExploring();
 drawAccountLinks();

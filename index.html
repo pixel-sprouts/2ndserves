@@ -8,7 +8,7 @@
   <meta name="description" content="2ndServes lets restaurants and supermarkets sell their leftover food at a lower price instead of throwing it away.">
   <!-- ?v=... is a version tag: change it in every page when you upload changes,
        so browsers load the new files instead of an old saved copy. -->
-  <link rel="stylesheet" href="css/style.css?v=20261207g">
+  <link rel="stylesheet" href="css/style.css?v=20261208b">
   <!-- Tells the CSS that JavaScript is on, so scroll animations can start hidden -->
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -42,8 +42,8 @@
         <p class="sdg-badge">UN SDG 12 · Responsible Consumption and Production</p>
         <h1>Good food. Less waste.<br><span class="highlight">A brighter tomorrow.</span></h1>
         <p class="lead">
-          2ndServes lets restaurants and supermarkets sell their leftover food
-          at a lower price, instead of throwing it away.
+          2ndServes lets restaurants and supermarkets sell their <mark class="hl">leftover food</mark>
+          at a <mark class="hl">lower price</mark>, instead of throwing it away.
         </p>
         <p class="hero-actions">
           <a class="button" href="food.html">See tonight's food <span class="arrow" aria-hidden="true">→</span></a>
@@ -54,8 +54,52 @@
       </div>
     </section>
 
+    <!-- TONIGHT'S FOOD TICKER: a moving banner, filled in by js/home.js -->
+    <section class="ticker" aria-label="Tonight's food" hidden>
+      <a class="ticker-label" href="food.html"><span class="live-dot" aria-hidden="true"></span>Tonight</a>
+      <div class="ticker-window">
+        <div class="ticker-track"></div>
+      </div>
+    </section>
+
+    <!-- WHAT IS 2NDSERVES? -->
+    <section class="about-intro">
+      <div class="about-text reveal">
+        <p class="eyebrow">What is 2ndServes?</p>
+        <h2>Giving good food a <mark class="hl">second serve</mark></h2>
+        <p class="about-lead">
+          Every evening, bakeries, supermarkets and hawker stalls have <mark class="hl hl-pink">good food left over</mark>
+          that would be thrown away. <strong>2ndServes</strong> is a website where shops list that food at a
+          <mark class="hl">lower price</mark>, and you reserve it and collect it before they close.
+        </p>
+        <ul class="about-points">
+          <li><span class="point-icon" data-icon="money" aria-hidden="true"></span><span><strong>Save money:</strong> good food for less.</span></li>
+          <li><span class="point-icon" data-icon="leaf" aria-hidden="true"></span><span><strong>Less waste:</strong> food gets eaten, not thrown away.</span></li>
+          <li><span class="point-icon" data-icon="heart" aria-hidden="true"></span><span><strong>Help families:</strong> part of every order gives free meals to families in need.</span></li>
+          <li><span class="point-icon" data-icon="chef" aria-hidden="true"></span><span><strong>Cook it up:</strong> Leftover Chef gives you recipe ideas for your food.</span></li>
+        </ul>
+      </div>
+
+      <!-- An example food card, just to show what 2ndServes looks like -->
+      <div class="about-visual reveal" aria-hidden="true">
+        <div class="mock-card">
+          <span class="mock-discount">-60%</span>
+          <span class="mock-emoji">🥐</span>
+          <p class="mock-tag">Bakery</p>
+          <p class="mock-name">Butter croissants</p>
+          <p class="mock-shop">Sunrise Bakery · Tampines</p>
+          <p class="mock-price"><strong>S$3.00</strong> <s>S$7.50</s></p>
+          <span class="mock-button">Reserve</span>
+        </div>
+        <span class="mock-chip chip-1"><span class="chip-icon" data-icon="leaf"></span>Food saved</span>
+        <span class="mock-chip chip-2"><span class="chip-icon" data-icon="meal"></span>Helps a free meal</span>
+        <span class="mock-chip chip-3"><span class="chip-icon" data-icon="money"></span>60% cheaper</span>
+      </div>
+    </section>
+
     <!-- TOGETHER SO FAR — numbers come from the database (js/home.js) -->
     <section class="together impact">
+      <p class="eyebrow reveal">Our impact</p>
       <h2 class="reveal">Together so far</h2>
       <div class="stats">
         <div class="stat reveal">
@@ -85,13 +129,14 @@
 
     <!-- THE PROBLEM / OUR SOLUTION / OUR PROMISE -->
     <section class="why">
+      <p class="eyebrow reveal">The idea</p>
       <h2 class="reveal">Why it matters</h2>
       <div class="cards">
         <article class="card card-problem reveal">
           <span class="feature-icon" data-icon="trash" aria-hidden="true"></span>
           <h3>The problem</h3>
           <p>
-            Many restaurants and supermarkets throw away good food at the end
+            Many restaurants and supermarkets <mark class="hl hl-pink">throw away good food</mark> at the end
             of the day, while some families in our community struggle to
             afford meals.
           </p>
@@ -100,7 +145,7 @@
           <span class="feature-icon" data-icon="phone" aria-hidden="true"></span>
           <h3>Our solution</h3>
           <p>
-            An easy way for shops to sell their leftover food at a lower price,
+            An easy way for shops to sell their leftover food at a <mark class="hl">lower price</mark>,
             from bakery items to ready meals and fresh food.
           </p>
         </article>
@@ -108,7 +153,7 @@
           <span class="feature-icon" data-icon="meal" aria-hidden="true"></span>
           <h3>Our promise</h3>
           <p>
-            We use part of every order to provide free meals for families in need.
+            We use part of every order to provide <mark class="hl hl-green">free meals for families in need</mark>.
           </p>
         </article>
       </div>
@@ -116,28 +161,30 @@
 
     <!-- HOW IT WORKS (like the arrows on the poster) -->
     <section class="how">
+      <p class="eyebrow reveal">3 easy steps</p>
       <h2 class="reveal">How it works</h2>
       <ol class="steps">
         <li class="step reveal">
           <span class="feature-icon" data-icon="store" aria-hidden="true"></span>
           <h3>Shops list leftovers</h3>
-          <p>At the end of the day, shops add the good food they have left.</p>
+          <p>At the end of the day, shops add the <mark class="hl hl-pink">good food</mark> they have left.</p>
         </li>
         <li class="step reveal">
           <span class="feature-icon" data-icon="food" aria-hidden="true"></span>
           <h3>You reserve it</h3>
-          <p>Pick a meal at a lower price and collect it from the store.</p>
+          <p>Pick a meal at a <mark class="hl">lower price</mark> and collect it from the store.</p>
         </li>
         <li class="step reveal">
           <span class="feature-icon" data-icon="smile" aria-hidden="true"></span>
           <h3>Everyone wins</h3>
-          <p>Less waste, happier people, and a cleaner planet.</p>
+          <p>Less waste, happier people, and a <mark class="hl hl-green">cleaner planet</mark>.</p>
         </li>
       </ol>
     </section>
 
     <!-- WHO IT'S FOR -->
     <section class="for-who">
+      <p class="eyebrow reveal">For everyone</p>
       <h2 class="reveal">Who it's for</h2>
       <ul class="pills">
         <li class="reveal"><span class="pill-icon" data-icon="cap" aria-hidden="true"></span>Students looking for affordable meals</li>
@@ -148,6 +195,7 @@
 
     <!-- EXPLORE: big buttons to the other pages -->
     <section class="explore">
+      <p class="eyebrow reveal">Explore</p>
       <h2 class="reveal">What would you like to do?</h2>
       <div class="explore-grid count-4">
         <a class="explore-card explore-food reveal" href="food.html">
@@ -187,9 +235,9 @@
     <p>Made by Emma for CodeFest 2026 · <a href="about-ai.html">How we used AI</a></p>
   </footer>
 
-  <script src="js/config.js?v=20261207g"></script>
-  <script src="js/store.js?v=20261207g"></script>
-  <script src="js/app.js?v=20261207g"></script>
-  <script src="js/home.js?v=20261207g"></script>
+  <script src="js/config.js?v=20261208b"></script>
+  <script src="js/store.js?v=20261208b"></script>
+  <script src="js/app.js?v=20261208b"></script>
+  <script src="js/home.js?v=20261208b"></script>
 </body>
 </html>
