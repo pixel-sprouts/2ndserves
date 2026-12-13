@@ -1535,7 +1535,7 @@ a.basket-button { text-decoration: none; }
 .confirming { color: var(--pink) !important; font-weight: 700; }
 .button.confirming { background: var(--pink); color: #fff !important; }
 
-/* ===== Side menu for dashboards (like Cloudflare) =====
+/* ===== Side menu for dashboards (a modern side menu) =====
    A slim bar of icons on the left. Hover (or Tab into it) and it slides
    open over the page to show the names. On phones it's a bottom bar. */
 body.has-side-menu { padding-left: 68px; }

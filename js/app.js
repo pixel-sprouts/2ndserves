@@ -477,7 +477,7 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 3500);
 }
 
-// ===== Side menu for dashboards (like Cloudflare) =====
+// ===== Side menu for dashboards (a modern side menu) =====
 // A slim bar of icons on the left. Move the mouse over it and it slides open
 // to show the names. Each item shows one part of the page at a time.
 // On phones it becomes a bar at the bottom of the screen.
