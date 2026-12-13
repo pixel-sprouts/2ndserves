@@ -87,82 +87,344 @@ h2 { font-size: 1.8rem; margin-top: 0; }
 /* ===== Sections ===== */
 section { padding: 48px 0; }
 
-/* ===== Hero ===== */
+/* ===== Hero =====
+   Calm and modern: plain background, one soft green glow, and a phone that
+   shows how 2ndServes works (the animation is in js/home.js + CSS below). */
 .hero {
   position: relative;
   overflow: hidden;
-  text-align: center;
-  padding: 80px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: 72px 56px;
   margin-top: 8px;
   border-radius: 28px;
-  /* Soft colour blobs: pink top-left, orange top-right, green at the bottom */
-  background:
-    radial-gradient(circle at 12% 18%, rgba(232, 87, 126, 0.16), transparent 38%),
-    radial-gradient(circle at 88% 22%, rgba(242, 169, 59, 0.22), transparent 40%),
-    radial-gradient(circle at 50% 110%, rgba(47, 143, 91, 0.20), transparent 55%),
-    var(--surface);
+  border: 1px solid var(--border);
+  background: var(--surface);
   box-shadow: var(--shadow);
 }
-.hero-content { position: relative; z-index: 1; }   /* text sits above the floating food */
-.hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 12px 0; line-height: 1.15; }
-.lead { font-size: 1.2rem; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+}
 
-/* Orange underline that "draws" itself under "A brighter tomorrow." */
+/* Background: a faint dot grid and one slowly drifting green glow */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 75% 50%, #000 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 75% 50%, #000 0%, transparent 70%);
+}
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -120px;
+  top: 50%;
+  margin-top: -260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 143, 91, 0.22), transparent 65%);
+  animation: glow-drift 14s ease-in-out infinite;
+}
+@keyframes glow-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(-60px, 30px) scale(1.12); }
+}
+
+.hero-content { position: relative; z-index: 1; text-align: left; }
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  margin: 18px 0 16px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.hero .lead { margin: 0 0 28px; max-width: 520px; font-size: 1.15rem; }
+.hero .hero-actions { justify-content: flex-start; }
+
+/* Green underline that "draws" itself under "A brighter tomorrow." */
 .highlight {
   color: var(--brand);
-  background-image: linear-gradient(rgba(242, 169, 59, 0.45), rgba(242, 169, 59, 0.45));
+  background-image: linear-gradient(rgba(47, 143, 91, 0.22), rgba(47, 143, 91, 0.22));
   background-repeat: no-repeat;
-  background-position: 0 88%;
-  background-size: 0% 0.3em;
+  background-position: 0 90%;
+  background-size: 0% 0.28em;
   animation: draw-underline 1.2s 0.4s ease-out forwards;
 }
-@keyframes draw-underline { to { background-size: 100% 0.3em; } }
+@keyframes draw-underline { to { background-size: 100% 0.28em; } }
 
+/* Small outlined label with a pulsing green dot */
 .sdg-badge {
-  display: inline-block;
-  background: var(--accent);
-  color: #1f1a10;
-  padding: 4px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 5px 14px 5px 10px;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.82rem;
   animation: pop-in 0.6s ease-out both;
+}
+.sdg-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 0 rgba(47, 143, 91, 0.5);
+  animation: badge-pulse 2.4s ease-out infinite;
+}
+@keyframes badge-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(47, 143, 91, 0.5); }
+  100% { box-shadow: 0 0 0 10px rgba(47, 143, 91, 0); }
 }
 @keyframes pop-in {
   from { opacity: 0; transform: scale(0.8); }
   to   { opacity: 1; transform: scale(1); }
 }
-
-/* Floating food */
-.floaters { position: absolute; inset: 0; pointer-events: none; }
-.float {
-  position: absolute;
-  font-size: 2.6rem;
-  animation: bob 6s ease-in-out infinite;
-}
-.f1 { top: 10%; left: 6%;  animation-delay: 0s; }
-.f2 { top: 14%; right: 7%; animation-delay: -1.5s; }
-.f3 { bottom: 14%; left: 10%; animation-delay: -3s; }
-.f4 { bottom: 12%; right: 10%; animation-delay: -4.5s; }
-.f5 { top: 48%; left: 2%;  animation-delay: -2s; font-size: 2rem; }
-.f6 { top: 50%; right: 3%; animation-delay: -5s; font-size: 2rem; }
-
+/* Gentle bobbing, used by page emojis and other small pictures */
 @keyframes bob {
   0%, 100% { transform: translateY(0) rotate(-6deg); }
   50%      { transform: translateY(-16px) rotate(6deg); }
 }
 
-/* On phones: smaller food, and hide the two middle ones so they don't cover the text */
-@media (max-width: 640px) {
-  .hero { padding: 76px 12px; }
-  .float { font-size: 1.7rem; }
-  .f1 { top: 14px; left: 14px; }
-  .f2 { top: 14px; right: 14px; }
-  .f3 { bottom: 14px; left: 14px; }
-  .f4 { bottom: 14px; right: 14px; }
-  .f5, .f6 { display: none; }
+/* ----- The phone that shows how it works ----- */
+.hero-visual {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+}
+.phone {
+  width: min(260px, 100%);
+  padding: 10px;
+  border-radius: 38px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 60px -20px rgba(31, 42, 36, 0.35), 0 0 0 6px var(--surface), 0 0 0 7px var(--border);
+  animation: phone-float 7s ease-in-out infinite;
+}
+@keyframes phone-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+.phone-screen {
+  display: grid;
+  gap: 12px;
+  padding: 26px 14px 18px;
+  border-radius: 30px;
+  background: var(--surface);
+  min-height: 400px;
+  align-content: start;
+  position: relative;
+}
+/* The little camera notch */
+.phone-screen::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 64px;
+  height: 7px;
+  margin-left: -32px;
+  border-radius: 999px;
+  background: var(--border);
+}
+.demo-label { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+.demo-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg);
+  transition: opacity 0.4s, transform 0.4s;
+}
+.phone.is-changing .demo-card,
+.phone.is-changing .demo-extra { opacity: 0; transform: translateY(8px); }
+.demo-top { display: flex; align-items: center; gap: 10px; }
+.demo-emoji {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 1.5rem;
+}
+.demo-name { margin: 0; font-weight: 700; font-size: 0.9rem; line-height: 1.25; }
+.demo-shop { margin: 0; font-size: 0.75rem; color: var(--muted); }
+.demo-prices { display: flex; align-items: baseline; gap: 8px; }
+.demo-new {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--brand);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s, transform 0.4s;
+}
+.demo-old {
+  position: relative;
+  font-weight: 700;
+  color: var(--text);
+  transition: color 0.4s, font-size 0.4s;
+}
+/* The line that crosses out the old price */
+.demo-old::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 52%;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+.demo-off {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(47, 143, 91, 0.12);
+  color: var(--brand);
+  font-size: 0.72rem;
+  font-weight: 800;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.demo-button {
+  padding: 9px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.demo-extra { display: grid; gap: 10px; transition: opacity 0.4s, transform 0.4s; }
+.demo-code, .demo-saved {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s, transform 0.4s;
+}
+.demo-code strong { font-family: ui-monospace, Menlo, monospace; font-size: 1rem; letter-spacing: 0.12em; color: var(--text); }
+.demo-saved { flex-wrap: wrap; }
+.demo-saved strong { color: var(--brand); }
+.demo-bar { flex-basis: 100%; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.demo-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--brand); transition: width 1s ease-out; }
+
+/* Step 1: the price drops */
+.phone[data-step="1"] .demo-old, .phone[data-step="2"] .demo-old, .phone[data-step="3"] .demo-old { color: var(--muted); font-size: 0.85rem; }
+.phone[data-step="1"] .demo-old::after, .phone[data-step="2"] .demo-old::after, .phone[data-step="3"] .demo-old::after { transform: scaleX(1); }
+.phone[data-step="1"] .demo-new, .phone[data-step="2"] .demo-new, .phone[data-step="3"] .demo-new { opacity: 1; transform: none; }
+.phone[data-step="1"] .demo-off, .phone[data-step="2"] .demo-off, .phone[data-step="3"] .demo-off { opacity: 1; transform: scale(1); }
+/* Step 2: reserved, with a pickup code */
+.phone[data-step="2"] .demo-button, .phone[data-step="3"] .demo-button { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
+.phone[data-step="2"] .demo-code, .phone[data-step="3"] .demo-code { opacity: 1; transform: none; }
+/* Step 3: food saved */
+.phone[data-step="3"] .demo-saved { opacity: 1; transform: none; }
+.phone[data-step="3"] .demo-bar span { width: var(--saved, 60%); }
+
+/* Two small glass labels floating next to the phone */
+.hero-chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: chip-float 8s ease-in-out infinite;
+}
+.hero-chip strong { color: var(--brand); }
+/* They sit on the phone's corners, so they never cover the food */
+.phone-wrap { position: relative; }
+.hero-chip-a { top: -18px; left: -44px; }
+.hero-chip-b { bottom: -24px; right: -36px; animation-delay: -4s; }
+@keyframes chip-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
 }
 
+/* Hero video (set in js/config.js): plays behind everything, under a soft
+   see-through layer so the text stays easy to read */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+.hero.has-video .hero-video { display: block; }
+.hero.has-video::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;          /* above the video, below the words */
+  background: var(--surface);
+  opacity: 0.72;       /* higher = calmer video, easier to read */
+}
+.hero.has-video .hero-content,
+.hero.has-video .hero-visual { z-index: 2; }
+.video-button {
+  display: none;
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 3;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.hero.has-video .video-button { display: block; }
+.video-button:hover, .video-button:focus-visible { background: rgba(0, 0, 0, 0.75); }
+
+/* Tablets and phones: the phone goes under the words */
+@media (max-width: 899px) {
+  .hero { padding: 56px 32px 48px; }
+}
+@media (max-width: 640px) {
+  .hero { padding: 44px 20px 36px; gap: 28px; }
+  .phone { width: min(230px, 100%); }
+  .phone-screen { min-height: 360px; }
+  .hero-chip { font-size: 0.72rem; padding: 6px 10px; }
+  .hero-chip-a { left: -28px; }
+  .hero-chip-b { right: -24px; }
+}
 /* ===== Buttons ===== */
 .button {
   display: inline-block;

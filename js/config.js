@@ -1,6 +1,12 @@
 // ===== Settings for 2ndServes =====
 // Change the numbers and names here; the rest of the site reads them.
 
+// ----- Home page video -----
+// The hero banner can play a short video behind the title.
+// Put the file in the media/ folder, then write its name here, e.g. "media/hero.mp4".
+// Leave it empty ("") to show the floating food instead.
+const HERO_VIDEO = "";
+
 // ----- Impact -----
 const IMPACT = {
   // Every this many items rescued, 2ndServes donates 1 free meal to a family in need

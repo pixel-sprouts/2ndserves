@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2ndServes · Good food. Less waste.</title>
   <meta name="description" content="2ndServes lets restaurants and supermarkets sell their leftover food at a lower price instead of throwing it away.">
   <!-- ?v=... is a version tag: change it in every page when you upload changes,
        so browsers load the new files instead of an old saved copy. -->
-  <link rel="stylesheet" href="css/style.css?v=20261208b">
+  <link rel="stylesheet" href="css/style.css?v=20261213a">
   <!-- Tells the CSS that JavaScript is on, so scroll animations can start hidden -->
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -28,15 +28,7 @@
   <main>
     <!-- HERO -->
     <section class="hero">
-      <!-- Floating food, like the fruits around the poster's edges -->
-      <div class="floaters" aria-hidden="true">
-        <span class="float f1">🍊</span>
-        <span class="float f2">🥐</span>
-        <span class="float f3">🥕</span>
-        <span class="float f4">🍌</span>
-        <span class="float f5">🍓</span>
-        <span class="float f6">🥑</span>
-      </div>
+      <div class="hero-bg" aria-hidden="true"></div>
 
       <div class="hero-content">
         <p class="sdg-badge">UN SDG 12 · Responsible Consumption and Production</p>
@@ -51,6 +43,41 @@
         </p>
         <!-- Guest or logged in? Filled in by js/home.js -->
         <p class="home-status"></p>
+      </div>
+
+      <!-- A phone showing how 2ndServes works: the food changes (js/home.js) -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="phone-wrap">
+        <div class="phone" data-step="0">
+          <div class="phone-screen">
+            <p class="demo-label">Tonight's food</p>
+            <div class="demo-card">
+              <div class="demo-top">
+                <span class="demo-emoji">🥐</span>
+                <div>
+                  <p class="demo-name">Butter croissants (pack of 3)</p>
+                  <p class="demo-shop">Sunrise Bakery · Tampines</p>
+                </div>
+              </div>
+              <div class="demo-prices">
+                <span class="demo-new">S$3.00</span>
+                <span class="demo-old">S$7.50</span>
+                <span class="demo-off">−60%</span>
+              </div>
+              <div class="demo-button">Reserve</div>
+            </div>
+            <div class="demo-extra">
+              <div class="demo-code">Pickup code <strong>W9VK</strong></div>
+              <div class="demo-saved">
+                <span>🌱 Food saved</span><strong>+0.2 kg</strong>
+                <span class="demo-bar"><span></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="hero-chip hero-chip-a">🌏 <span><strong>2.5 kg</strong> CO₂ saved per kg</span></p>
+        <p class="hero-chip hero-chip-b">🍽️ <span>Free meal every <strong>5</strong> items</span></p>
+        </div>
       </div>
     </section>
 
@@ -235,9 +262,9 @@
     <p>Made by Emma for CodeFest 2026 · <a href="about-ai.html">How we used AI</a></p>
   </footer>
 
-  <script src="js/config.js?v=20261208b"></script>
-  <script src="js/store.js?v=20261208b"></script>
-  <script src="js/app.js?v=20261208b"></script>
-  <script src="js/home.js?v=20261208b"></script>
+  <script src="js/config.js?v=20261213a"></script>
+  <script src="js/store.js?v=20261213a"></script>
+  <script src="js/app.js?v=20261213a"></script>
+  <script src="js/home.js?v=20261213a"></script>
 </body>
 </html>

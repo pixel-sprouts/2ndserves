@@ -46,4 +46,98 @@
   drawTicker();
   Store.onChange(refresh);
   Store.onChange(drawTicker);
+
+  // ===== The phone in the hero: shows how 2ndServes works =====
+  // It takes tonight's real food and plays 4 steps for each one:
+  //   0 the food appears → 1 the price drops → 2 reserved, with a pickup code → 3 food saved
+  // The look of each step is in css/style.css (.phone[data-step="…"]).
+  const phone = document.querySelector(".phone");
+  const STEP_TIME = 1700;   // milliseconds per step
+  let foodIndex = 0;
+
+  function showFood(food) {
+    const off = Math.round((1 - food.salePrice / food.price) * 100);
+    phone.querySelector(".demo-emoji").textContent = food.emoji;
+    phone.querySelector(".demo-name").textContent = food.name;
+    phone.querySelector(".demo-shop").textContent = `${food.shop?.name || ""} · ${food.shop?.area || ""}`;
+    phone.querySelector(".demo-new").textContent = money(food.salePrice);
+    phone.querySelector(".demo-old").textContent = money(food.price);
+    phone.querySelector(".demo-off").textContent = `−${off}%`;
+    phone.querySelector(".demo-code strong").textContent = pickupCode(food.id + foodIndex);
+    phone.querySelector(".demo-saved strong").textContent = `+${kg(food.weightKg)}`;
+    phone.style.setProperty("--saved", `${Math.min(100, 30 + food.weightKg * 60)}%`);
+  }
+
+  function setStep(step) {
+    phone.dataset.step = String(step);
+    phone.querySelector(".demo-button").textContent = step >= 2 ? "Reserved ✓" : "Reserve";
+  }
+
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+  async function playPhone() {
+    while (true) {
+      const foods = Store.listedFood().filter((food) => food.quantity > 0);
+      if (foods.length === 0) return;
+      showFood(foods[foodIndex % foods.length]);
+      phone.classList.remove("is-changing");
+      for (let step = 0; step <= 3; step++) {
+        setStep(step);
+        await wait(step === 3 ? STEP_TIME * 1.6 : STEP_TIME);
+        while (document.hidden) await wait(500);   // pause while the tab isn't visible
+      }
+      phone.classList.add("is-changing");   // fade out, then the next food
+      await wait(450);
+      foodIndex++;
+    }
+  }
+
+  if (phone) {
+    const first = Store.listedFood().find((food) => food.quantity > 0);
+    if (first) showFood(first);
+    // "Reduce motion": show the finished story without moving
+    if (reduceMotion) setStep(3);
+    else playPhone();
+  }
+
+  // ===== Hero video (only if one is set in js/config.js) =====
+  const hero = document.querySelector(".hero");
+  if (HERO_VIDEO && hero) {
+    const video = document.createElement("video");
+    video.className = "hero-video";
+    video.src = HERO_VIDEO;
+    video.muted = true;          // videos may only play by themselves when muted
+    video.loop = true;
+    video.playsInline = true;    // play inside the page on iPhones, not full screen
+    video.preload = "auto";
+    video.setAttribute("aria-hidden", "true");   // it's decoration; the words say it all
+
+    // A button to stop the video (moving things can be distracting)
+    const button = document.createElement("button");
+    button.className = "video-button";
+    button.type = "button";
+
+    function showButton(playing) {
+      button.textContent = playing ? "⏸ Pause" : "▶ Play";
+      button.setAttribute("aria-label", playing ? "Pause the background video" : "Play the background video");
+    }
+
+    button.addEventListener("click", () => {
+      if (video.paused) video.play();
+      else video.pause();
+    });
+    video.addEventListener("play", () => showButton(true));
+    video.addEventListener("pause", () => showButton(false));
+
+    // Only switch to the video once it can really play (if the file is missing, nothing changes)
+    video.addEventListener("loadeddata", () => {
+      hero.classList.add("has-video");
+      showButton(false);
+      // People who turned on "reduce motion" see the first frame, and can press Play
+      if (!reduceMotion) video.play().catch(() => showButton(false));
+    }, { once: true });
+
+    hero.prepend(video);
+    hero.append(button);
+  }
 })();
