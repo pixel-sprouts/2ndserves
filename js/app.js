@@ -276,7 +276,7 @@ function setUpPasswordForm() {
 const SITE_PAGES = [
   { href: "food.html",     icon: "food",   title: "Tonight's food", text: "Reserve good food at a lower price", style: "explore-food" },
   { href: "chef.html",     icon: "chef",   title: "Leftover Chef",  text: "Get recipe ideas for your food",     style: "explore-chef" },
-  { href: "shops.html",    icon: "store",  title: "For shops",      text: "Top food savers, and how to join",   style: "explore-shops" },
+  { href: "shops.html",    icon: "store",  title: "Shops",          text: "Top food savers, and how to join",   style: "explore-shops" },
   { href: "about-ai.html", icon: "bot",    title: "How we use AI",  text: "See how AI helped, and its limits",  style: "explore-ai" },
 ];
 
@@ -625,7 +625,7 @@ function drawSiteMenu() {
       { href: "index.html",    icon: "home", label: "Home",           short: "Home" },
       { href: "food.html",     icon: "food", label: "Tonight's food", short: "Food" },
       { href: "chef.html",     icon: "chef", label: "Leftover Chef",  short: "Chef" },
-      { href: "shops.html",    icon: "store", label: "For shops",     short: "Shops" },
+      { href: "shops.html",    icon: "store", label: "Shops",         short: "Shops" },
       { href: "about-ai.html", icon: "bot",  label: "How we use AI",  short: "AI" },
     ],
     links,

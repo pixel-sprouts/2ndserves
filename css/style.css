@@ -890,7 +890,7 @@ section { padding: 48px 0; }
 
 .basket-chef { display: block; text-align: center; margin: 12px 0 8px; }
 
-/* ===== For shops ===== */
+/* ===== Shops ===== */
 .shops-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -1267,7 +1267,7 @@ section { padding: 48px 0; }
 .back-home:hover { color: var(--brand); border-color: var(--brand); transform: translateX(-3px); }
 main > .back-home + section { padding-top: 24px; }
 
-/* ===== Page titles (Tonight's food, Leftover Chef, For shops) ===== */
+/* ===== Page titles (Tonight's food, Leftover Chef, Shops) ===== */
 .page-title {
   font-size: clamp(2rem, 6vw, 2.8rem);
   line-height: 1.15;
@@ -1695,7 +1695,7 @@ a.basket-button { text-decoration: none; }
 .tier-steps li.done { border-style: solid; color: var(--text); }
 .tier-steps li.current { border: 2px solid var(--brand); color: var(--text); background: rgba(47, 143, 91, 0.1); }
 
-/* ----- For shops: leaderboard ----- */
+/* ----- Shops: leaderboard ----- */
 .leaderboard { list-style: none; padding: 0; margin: 16px 0 32px; display: grid; gap: 10px; }
 .leader {
   display: flex;
@@ -2222,7 +2222,7 @@ h2:has(> .h-icon) { display: flex; align-items: center; gap: 12px; }
 }
 
 /* ===== Tier colours: Seedling = bronze, Sprout = silver, Tree = gold, Forest = platinum =====
-   Used by the tier boxes, the tier badges and the tier list on For shops. */
+   Used by the tier boxes, the tier badges and the tier list on Shops. */
 .tier-seedling { --metal-1: #fbe7d3; --metal-2: #e6b183; --metal-edge: #b97a43; --metal-text: #6b3f16; }
 .tier-sprout   { --metal-1: #f7f8fa; --metal-2: #d3d9df; --metal-edge: #9aa5b1; --metal-text: #3f4a55; }
 .tier-tree     { --metal-1: #fff5d1; --metal-2: #f3cf5b; --metal-edge: #c99a12; --metal-text: #634700; }
@@ -2259,7 +2259,7 @@ h2:has(> .h-icon) { display: flex; align-items: center; gap: 12px; }
   text-transform: uppercase;
 }
 
-/* Tier list on the For shops page */
+/* Tier list on the Shops page */
 .tier-legend li[class*="tier-"] {
   background: linear-gradient(135deg, var(--metal-1), var(--metal-2));
   border: 2px solid var(--metal-edge);

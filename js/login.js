@@ -115,7 +115,7 @@
       <a href="${START_PAGE[me.role]}">Go to my page →</a></p>`);
   }
   if (params.has("signup")) showTab("signup");
-  // Came from "I have an invite code" on the For shops page
+  // Came from "I have an invite code" on the Shops page
   if (params.get("next") === "shop.html" && params.has("signup")) {
     signupForm.elements.isShop.checked = true;
     inviteField.hidden = false;

@@ -1,4 +1,4 @@
-// ===== For shops: top food savers and tiers =====
+// ===== Shops: top food savers and tiers =====
 
 (() => {
   const board = document.querySelector(".leaderboard");

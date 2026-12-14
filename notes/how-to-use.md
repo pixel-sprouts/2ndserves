@@ -144,7 +144,7 @@ And if they ask *"Is the password safe?"*:
 3. In tab 1, reserve croissants. 👀 **They appear in the shop tab straight away!**
 4. In tab 2, click **✓ Collected**. Tab 1's **My impact** shows more food saved and more CO₂ kept out of the air.
 5. Show **Leftover Chef** with the reserved food.
-6. Show **For shops** (top food savers and tiers).
+6. Show **Shops** (top food savers and tiers).
 
 ---
 

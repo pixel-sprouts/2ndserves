@@ -36,7 +36,7 @@ Logging in uses a user ID and password, but it is a **pretend login** for the de
 | `index.html` | Home page: the story, "Together so far" numbers, big buttons (entry page for GitHub Pages) |
 | `food.html` | Tonight's food: reserve leftovers, plus everyone's impact |
 | `chef.html` | Leftover Chef: recipe ideas for your food |
-| `shops.html` | For shops: top food savers (tiers) and how to join |
+| `shops.html` | Shops: top food savers (tiers) and how to join |
 | `login.html` | Log in / sign up (shops type their invite code here) |
 | `me.html` | My impact (buyers): level, numbers, pickup codes, history |
 | `shop.html` | My shop (sellers): tier, pickups, list food, our food |
