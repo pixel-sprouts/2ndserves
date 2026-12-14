@@ -50,6 +50,11 @@ and they will ask you questions about it afterwards.
 
 ## 6. Live demo (1 min 30 sec)
 
+**Short on time, or nervous about clicking?** Press **▶ Demo play** on the
+Home page (or open `2ndserves.com/?demo`). It shows all of the steps below by
+itself in about 90 seconds, and you just talk over it.
+Keys: **→** next, **←** back, **Space** pause, **Esc** stop.
+
 `[Left tab: Home]`
 
 > This is the home page. The ticker shows the food shops have listed tonight.

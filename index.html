@@ -8,7 +8,7 @@
   <meta name="description" content="2ndServes lets restaurants and supermarkets sell their leftover food at a lower price instead of throwing it away.">
   <!-- ?v=... is a version tag: change it in every page when you upload changes,
        so browsers load the new files instead of an old saved copy. -->
-  <link rel="stylesheet" href="css/style.css?v=20261214b">
+  <link rel="stylesheet" href="css/style.css?v=20261215">
   <!-- Tells the CSS that JavaScript is on, so scroll animations can start hidden -->
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -41,6 +41,11 @@
           <a class="button" href="food.html">See tonight's food <span class="arrow" aria-hidden="true">→</span></a>
           <a class="button button-light signup-button" href="login.html?signup">Join free</a>
         </p>
+        <!-- Plays a short tour of the key features by itself (js/demo.js) -->
+        <button class="tour-start" type="button" data-action="demo-play">
+          <span class="tour-start-icon" aria-hidden="true">▶</span>
+          Demo play <small>· 90-second tour</small>
+        </button>
         <!-- Guest or logged in? Filled in by js/home.js -->
         <p class="home-status"></p>
       </div>
@@ -262,9 +267,10 @@
     <p>Made by Emma for CodeFest 2026 · <a href="about-ai.html">How we used AI</a></p>
   </footer>
 
-  <script src="js/config.js?v=20261214b"></script>
-  <script src="js/store.js?v=20261214b"></script>
-  <script src="js/app.js?v=20261214b"></script>
-  <script src="js/home.js?v=20261214b"></script>
+  <script src="js/config.js?v=20261215"></script>
+  <script src="js/store.js?v=20261215"></script>
+  <script src="js/app.js?v=20261215"></script>
+  <script src="js/home.js?v=20261215"></script>
+  <script src="js/demo.js?v=20261215"></script>
 </body>
 </html>

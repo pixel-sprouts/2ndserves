@@ -1451,7 +1451,7 @@ main { animation: page-in 0.5s ease-out both; }
    Some people feel sick from moving things. js/app.js puts "motion-off" on the
    page when the device is set to "reduce motion", or when someone presses the
    Animations button. Then everything stays still. */
-html.motion-off *, html.motion-off *::before, html.motion-off *::after {
+html.motion-off, html.motion-off *, html.motion-off *::before, html.motion-off *::after {
   animation: none !important;
   transition: none !important;
   scroll-behavior: auto !important;
@@ -2790,3 +2790,138 @@ mark.hl-sky   { --hl: rgba(42, 167, 201, 0.24); }
 html.motion-off .ticker-window { overflow-x: auto; }
 html.motion-off .hero h1 .highlight::after { transform: scaleX(1); }
 html.motion-off .scroll-progress { display: none; }
+
+/* ===== Demo play: a guided tour that plays by itself (js/demo.js) ===== */
+.tour-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 8px 16px 8px 8px;
+  border: 2px solid var(--brand);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--brand-dark);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.tour-start:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.tour-start-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.8rem;
+  padding-left: 2px;
+}
+.tour-start small { color: var(--muted); font-weight: 600; }
+
+/* The light around the part being shown; the rest of the page goes dim */
+.tour-spot {
+  position: fixed;
+  z-index: 70;
+  border: 3px solid var(--accent);
+  border-radius: 18px;
+  box-shadow: 0 0 0 200vmax rgba(20, 30, 25, 0.45);
+  pointer-events: none;
+  transition: left 0.3s ease, top 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+
+/* The "finger" that presses buttons */
+.tour-cursor {
+  position: fixed;
+  z-index: 75;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: rgba(232, 87, 126, 0.85);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transition: left 0.8s ease, top 0.8s ease, opacity 0.3s;
+}
+.tour-cursor.show { opacity: 1; }
+.tour-cursor.tap { animation: tour-tap 0.4s ease; }
+@keyframes tour-tap {
+  50% { transform: scale(0.7); box-shadow: 0 0 0 12px rgba(232, 87, 126, 0.3); }
+}
+
+/* The box at the bottom with the words and buttons */
+.tour-card {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 80;
+  width: min(560px, calc(100% - 32px));
+  transform: translateX(-50%);
+  padding: 16px 20px 14px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 50px rgba(20, 30, 25, 0.3);
+}
+.tour-top { display: flex; align-items: center; gap: 10px; }
+.tour-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.tour-count { color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+.tour-close {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.tour-title { margin: 8px 0 2px; font-size: 1.25rem; line-height: 1.3; }
+.tour-text { margin: 0 0 12px; color: var(--muted); }
+.tour-bar { height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.tour-bar-fill { height: 100%; background: linear-gradient(90deg, var(--brand), var(--accent)); transition: width 0.4s; }
+.tour-controls { display: flex; gap: 8px; margin-top: 12px; }
+.tour-controls button {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tour-controls button:disabled { opacity: 0.4; cursor: default; }
+.tour-controls .tour-next { background: var(--brand); border-color: var(--brand); color: #fff; }
+.tour-card.is-paused .tour-pause { border-color: var(--accent); background: #fff4e0; }
+
+/* The last step sits in the middle of the screen */
+.tour-card.is-last {
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+  text-align: center;
+  box-shadow: 0 0 0 200vmax rgba(20, 30, 25, 0.45), 0 18px 50px rgba(20, 30, 25, 0.3);
+}
+.tour-card.is-last .tour-top { justify-content: center; }
+.tour-card.is-last .tour-close { display: none; }
+.tour-card.is-last .tour-title { font-size: 1.6rem; }
+
+/* Messages pop up above the demo box, not behind it */
+html.tour-on .toast { bottom: 250px; }
+
+@media (max-width: 760px) {
+  .tour-card { bottom: 78px; padding: 12px 14px; }  /* above the phone menu bar */
+  .tour-title { font-size: 1.05rem; }
+  .tour-text { font-size: 0.9rem; margin-bottom: 8px; }
+  html.tour-on .toast { bottom: 290px; }
+}

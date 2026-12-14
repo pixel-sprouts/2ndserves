@@ -47,6 +47,7 @@ Logging in uses a user ID and password, but it is a **pretend login** for the de
 | `js/store.js` | Saves shops, people, food and reservations in the browser, and checks who may do what |
 | `js/app.js` | Shared parts: menu, food cards, tiers, numbers |
 | `js/*.js` | One file per page (`food.js`, `me.js`, `shop.js`, `admin.js`, ...) |
+| `js/demo.js` | **Demo play**: the button on Home plays a short tour of the key features by itself (or open `index.html?demo`). It uses fresh demo data and puts your data back at the end |
 | `js/leftover-chef.js` | Saved AI recipes for Leftover Chef: checked by me, no API key |
 | `notes/future-database-supabase.sql` | Not used: a plan for a real shared database later |
 | `CNAME` | Tells GitHub Pages to serve the site at 2ndserves.com |
