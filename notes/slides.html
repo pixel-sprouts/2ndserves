@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>2ndServes – CodeFest 2026</title>
+<!--
+  Emma's presentation slides (HTML version of 2ndServes-slides.pdf).
+
+  How to use:
+  - Open this file in Chrome (double-click it).
+  - Next slide: → or Space or click.  Back: ←.  First/last: Home/End.
+  - Full screen: press F.  (Esc leaves full screen.)
+  - To make a new PDF: Print (Cmd+P) → Save as PDF. Each slide becomes one page.
+
+  To change a slide, edit the words between the tags below.
+  Without internet the font falls back to the computer's own font.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+  :root {
+    color-scheme: only light;
+    --bg: #fffaf3;
+    --surface: #ffffff;
+    --text: #1f2a24;
+    --muted: #5b6b62;
+    --brand: #2f8f5b;
+    --brand-dark: #1f6b42;
+    --accent: #f2a93b;
+    --pink: #e8577e;
+    --sky: #2aa7c9;
+    --border: #ece5da;
+    --dark: #1f2621;
+    --dark-card: #2b332d;
+    --hl: #f8dfae;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #111;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== The slide stage: every slide is 1440 × 810, scaled to fit the window ===== */
+  .deck { position: fixed; inset: 0; display: grid; place-items: center; }
+  .slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1440px;
+    height: 810px;
+    padding: 96px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--bg);
+    transform: translate(-50%, -50%) scale(var(--scale, 1));
+    overflow: hidden;
+  }
+  .slide.active { display: flex; }
+  .slide.dark { background: var(--dark); color: #fff; }
+  .slide.green { background: var(--brand); color: #fff; }
+
+  /* ===== Text ===== */
+  .eyebrow {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 18px;
+  }
+  .dark .eyebrow, .green .eyebrow { color: var(--accent); }
+  .green .eyebrow { color: #ffe3a6; }
+  h2 {
+    font-size: 60px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-bottom: 40px;
+  }
+  .hl { background: var(--hl); border-radius: 8px; padding: 0 10px; }
+  .orange { color: var(--accent); }
+  .small { font-size: 18px; color: var(--muted); }
+
+  /* ===== Cards ===== */
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-top: 7px solid var(--c, var(--brand));
+    border-radius: 18px;
+    padding: 28px 30px;
+  }
+  .card h3 { font-size: 28px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
+  .card p { font-size: 21px; line-height: 1.5; color: var(--muted); }
+  .emoji { font-size: 50px; line-height: 1; display: block; margin-bottom: 18px; }
+  .c-pink { --c: var(--pink); }
+  .c-orange { --c: var(--accent); }
+  .c-green { --c: var(--brand); }
+  .c-sky { --c: var(--sky); }
+  .grid { display: grid; gap: 26px; }
+
+  /* ===== 1. Title ===== */
+  .title-wrap { display: grid; grid-template-columns: 1fr 500px; gap: 80px; align-items: center; }
+  .title-wrap h1 { font-size: 112px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-bottom: 36px; }
+  .title-wrap h1 span { color: var(--brand); }
+  .tagline { font-size: 36px; font-weight: 500; line-height: 1.35; margin-bottom: 44px; }
+  .tagline .hl { padding: 0 8px; }
+  .byline { font-size: 23px; color: var(--muted); }
+  .byline strong { color: var(--text); }
+  .food-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 24px; padding: 34px 36px; box-shadow: 0 14px 40px rgba(31, 42, 36, 0.07); }
+  .food-card .emoji { font-size: 92px; margin-bottom: 26px; }
+  .food-tag { font-size: 18px; font-weight: 800; letter-spacing: 0.14em; color: var(--pink); margin-bottom: 14px; }
+  .food-name { font-size: 33px; font-weight: 700; margin-bottom: 10px; }
+  .food-shop { font-size: 19px; color: var(--muted); margin-bottom: 26px; }
+  .food-price { font-size: 36px; font-weight: 800; color: var(--brand); }
+  .food-price s { font-size: 23px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+
+  /* ===== 2. Problem ===== */
+  .problem h2 { font-size: 70px; margin-bottom: 26px; }
+  .problem .sub { font-size: 33px; font-weight: 500; margin-bottom: 46px; }
+  .stats { display: flex; gap: 24px; }
+  .stat { background: var(--dark-card); border-radius: 18px; padding: 24px 32px; }
+  .stat b { display: block; font-size: 62px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; line-height: 1.1; }
+  .stat span { font-size: 22px; color: #e8ece9; }
+  .source { position: absolute; left: 96px; bottom: 64px; font-size: 16px; color: #c9d1cc; }
+
+  /* ===== 4. SDG ===== */
+  .sdg-wrap { display: grid; grid-template-columns: 470px 1fr; gap: 72px; align-items: center; }
+  .sdg-box { background: var(--brand-dark); border-radius: 26px; height: 244px; display: grid; place-content: center; text-align: center; }
+  .sdg-box b { font-size: 140px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+  .sdg-box span { font-size: 19px; font-weight: 800; letter-spacing: 0.14em; color: #ffe3a6; margin-top: 12px; }
+  .sdg-wrap h2 { font-size: 56px; margin-bottom: 24px; }
+  .sdg-target { font-size: 33px; line-height: 1.4; margin-bottom: 28px; }
+  .sdg-note { font-size: 23px; line-height: 1.5; color: #e3f1e8; }
+
+  /* ===== 5. What it does ===== */
+  .what .card { display: grid; grid-template-columns: 56px 1fr; gap: 0 22px; padding: 26px 30px; }
+  .what .emoji { font-size: 46px; margin: 2px 0 0; }
+
+  /* ===== 6. Demo ===== */
+  .demo-wrap { display: grid; grid-template-columns: 1fr 710px; gap: 60px; align-items: center; }
+  .demo-wrap h2 { font-size: 82px; margin-bottom: 30px; }
+  .demo-url { font-size: 34px; font-weight: 600; }
+  .steps { display: grid; gap: 16px; }
+  .step { display: grid; grid-template-columns: 30px 1fr; gap: 20px; align-items: center; background: var(--dark-card); border-radius: 14px; padding: 22px 26px; font-size: 22px; color: #e8ece9; line-height: 1.45; }
+  .step b { color: var(--accent); font-size: 30px; font-weight: 800; }
+
+  /* ===== 7. Tools ===== */
+  .tools { display: grid; grid-template-columns: 400px 1fr; gap: 22px 26px; align-items: center; }
+  .pill { border-radius: 999px; padding: 13px 20px; text-align: center; font-size: 22px; font-weight: 700; }
+  .tools p { font-size: 24px; color: var(--muted); }
+  .p-green { background: #dff0e5; color: var(--brand-dark); }
+  .p-sky { background: #d6eef6; color: #1b6f87; }
+  .p-pink { background: #fbdbe4; color: #b8284f; }
+  .p-orange { background: #fbe9c6; color: #8f5a0a; }
+  .p-grey { background: #ece6dd; color: #4c544f; }
+
+  /* ===== 8. AI ===== */
+  .ai-grid { grid-template-columns: 1.55fr 1fr; grid-template-rows: auto auto; }
+  .ai-grid .big { grid-row: span 2; }
+  .ai-grid h3 { font-size: 30px; }
+  .quote { background: #fdf1dc; border-radius: 12px; padding: 18px 22px; font-size: 21px; font-style: italic; line-height: 1.5; color: #4c544f; margin: 16px 0 22px; }
+  .card .count { font-size: 56px; font-weight: 800; color: var(--sky); line-height: 1; margin-bottom: 12px; }
+  .card strong { color: var(--text); }
+
+  /* ===== 9. Challenges ===== */
+  table { width: 100%; border-collapse: collapse; font-size: 22px; }
+  th { background: var(--brand); color: #fff; text-align: left; font-weight: 700; padding: 16px 22px; }
+  th:first-child { border-radius: 12px 0 0 0; }
+  th:last-child { border-radius: 0 12px 0 0; }
+  td { padding: 16px 22px; border-bottom: 1.5px solid var(--border); }
+  td:first-child { font-weight: 700; width: 44%; }
+
+  /* ===== 10. Responsible AI ===== */
+  .resp { grid-template-columns: repeat(3, 1fr); }
+  .resp h3 { font-size: 29px; }
+  .resp .card { padding: 26px 28px; }
+
+  /* ===== 11. Learned ===== */
+  .learn-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: stretch; }
+  .learn-wrap h2 { margin-bottom: 30px; }
+  .lessons { display: grid; gap: 22px; }
+  .lessons .card { padding: 24px 30px; }
+  .next { background: #e7f1ea; border-radius: 22px; padding: 42px 40px; }
+  .next h3 { font-size: 33px; font-weight: 600; margin-bottom: 26px; }
+  .next ul { padding-left: 26px; display: grid; gap: 16px; }
+  .next li { font-size: 24px; line-height: 1.45; color: #3f4b44; }
+
+  /* ===== 12. Thanks ===== */
+  .thanks { align-items: center; text-align: center; }
+  .thanks h2 { font-size: 86px; margin-bottom: 36px; }
+  .thanks .url { font-size: 34px; font-weight: 600; margin-bottom: 34px; }
+  .chip { display: inline-block; background: #e7f1ea; color: var(--brand-dark); font-size: 22px; font-weight: 700; border-radius: 999px; padding: 12px 26px; }
+
+  /* ===== Slide number (screen only) ===== */
+  .counter {
+    position: fixed;
+    right: 18px;
+    bottom: 14px;
+    font: 600 13px/1 system-ui, sans-serif;
+    color: rgba(255, 255, 255, 0.55);
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 999px;
+    padding: 6px 10px;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .counter.hide { opacity: 0; }
+
+  /* ===== Printing / Save as PDF: one slide per page ===== */
+  @page { size: 1440px 810px; margin: 0; }
+  @media print {
+    html, body { height: auto; overflow: visible; background: none; }
+    .deck { position: static; display: block; }
+    .slide {
+      display: flex !important;
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      break-after: page;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .counter { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <!-- ===== 1. Title ===== -->
+  <section class="slide">
+    <div class="title-wrap">
+      <div>
+        <p class="eyebrow">CodeFest 2026 · AI Web Builders · UN SDG 12</p>
+        <h1>2nd<span>Serves</span></h1>
+        <p class="tagline">Good food. Less waste.<br><span class="hl">A brighter tomorrow.</span></p>
+        <p class="byline">By Emma · <strong>2ndserves.com</strong></p>
+      </div>
+      <div class="food-card">
+        <span class="emoji">🥐</span>
+        <p class="food-tag">BAKERY · −60%</p>
+        <p class="food-name">Butter croissants</p>
+        <p class="food-shop">Sunrise Bakery · Tampines</p>
+        <p class="food-price">S$3.00 <s>S$7.50</s></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. The problem ===== -->
+  <section class="slide dark problem">
+    <p class="eyebrow">The problem</p>
+    <h2>Every evening, shops throw away<br><span class="orange">good food…</span></h2>
+    <p class="sub">…while some families in our community struggle to afford meals.</p>
+    <div class="stats">
+      <div class="stat"><b>790,000 tonnes</b><span>of food waste in Singapore in 2025</span></div>
+      <div class="stat"><b>Only 18%</b><span>of it was recycled</span></div>
+    </div>
+    <p class="source">Source: National Environment Agency (NEA), Singapore waste statistics 2025</p>
+  </section>
+
+  <!-- ===== 3. My idea ===== -->
+  <section class="slide">
+    <p class="eyebrow">My idea</p>
+    <h2>Give good food a <span class="hl">second serve</span></h2>
+    <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="card c-pink">
+        <span class="emoji">🏪</span>
+        <h3>1. Shops list leftovers</h3>
+        <p>At the end of the day, shops add the good food they have left, at a lower price.</p>
+      </div>
+      <div class="card c-orange">
+        <span class="emoji">🛍️</span>
+        <h3>2. You reserve it</h3>
+        <p>Pick a meal, get a pickup code, and collect it before the shop closes.</p>
+      </div>
+      <div class="card c-green">
+        <span class="emoji">😊</span>
+        <h3>3. Everyone wins</h3>
+        <p>Less waste, cheaper food, and part of every order gives free meals to families in need.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. My SDG ===== -->
+  <section class="slide green">
+    <div class="sdg-wrap">
+      <div class="sdg-box"><b>12</b><span>UN SDG</span></div>
+      <div>
+        <p class="eyebrow">My SDG</p>
+        <h2>Responsible Consumption and Production</h2>
+        <p class="sdg-target">Target 12.3: <strong>halve food waste</strong> in shops and at home.</p>
+        <p class="sdg-note">2ndServes stops food waste at the shop, and Leftover Chef helps people use their food at home too.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. What 2ndServes does ===== -->
+  <section class="slide what">
+    <p class="eyebrow">What 2ndServes does</p>
+    <h2>One website, three kinds of users</h2>
+    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="card c-orange">
+        <span class="emoji">🛍️</span>
+        <div><h3>Tonight's food</h3><p>Browse leftovers from local shops, reserve one, and get a pickup code and a countdown.</p></div>
+      </div>
+      <div class="card c-green">
+        <span class="emoji">🌱</span>
+        <div><h3>My impact (buyers)</h3><p>See the food you saved, the CO₂ kept out of the air, free meals and your tier.</p></div>
+      </div>
+      <div class="card c-sky">
+        <span class="emoji">🏪</span>
+        <div><h3>My shop (sellers)</h3><p>List food, see who is coming with a pink number on Pickups, and mark food as collected.</p></div>
+      </div>
+      <div class="card c-pink">
+        <span class="emoji">👩‍🍳</span>
+        <div><h3>Leftover Chef</h3><p>Pick your food and get recipe ideas, so nothing goes to waste at home either.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. Live demo ===== -->
+  <section class="slide dark">
+    <div class="demo-wrap">
+      <div>
+        <p class="eyebrow">Live demo</p>
+        <h2>Let me show you!</h2>
+        <p class="demo-url">2ndserves.com</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>1</b>Home: what 2ndServes is, and the Tonight ticker</div>
+        <div class="step"><b>2</b>A buyer reserves croissants and gets a pickup code</div>
+        <div class="step"><b>3</b>The shop sees a pink number on Pickups and marks it collected</div>
+        <div class="step"><b>4</b>My impact and the tier grow, then Leftover Chef suggests recipes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. How I built it ===== -->
+  <section class="slide">
+    <p class="eyebrow">How I built it</p>
+    <h2>My tools</h2>
+    <div class="tools">
+      <span class="pill p-green">HTML · CSS · JavaScript</span><p>The whole website: every page, button and animation</p>
+      <span class="pill p-sky">GitHub + GitHub Pages</span><p>Saving my work and putting it online at 2ndserves.com</p>
+      <span class="pill p-pink">Claude (by Anthropic)</span><p>Helped me plan, write and explain the code, and made the recipes</p>
+      <span class="pill p-orange">Browser storage</span><p>Saves accounts and orders in the browser: no server, no secret keys</p>
+      <span class="pill p-grey">Canva</span><p>Where my 2ndServes idea started, as a poster</p>
+    </div>
+  </section>
+
+  <!-- ===== 8. How I used AI ===== -->
+  <section class="slide">
+    <p class="eyebrow">How I used AI</p>
+    <h2>AI helped, but I stayed in charge</h2>
+    <div class="grid ai-grid">
+      <div class="card c-pink big">
+        <h3>👩‍🍳 Leftover Chef recipes</h3>
+        <p class="quote">“You are a friendly chef helping kids and families in Singapore cook with leftover food… Keep it safe for kids, and say when an adult should help.”</p>
+        <p>Claude wrote <strong>11 recipes</strong>. I checked every one for safety and sense before adding it.</p>
+      </div>
+      <div class="card c-sky">
+        <p class="count">25</p>
+        <p>prompts in my prompt journal, in my own words</p>
+      </div>
+      <div class="card c-green">
+        <h3>💻 Building the site</h3>
+        <p>I described what I wanted, tested it, and asked for changes until it was right.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 9. Challenges ===== -->
+  <section class="slide">
+    <p class="eyebrow">Challenges</p>
+    <h2>Problems I found, and how I fixed them</h2>
+    <table>
+      <tr><th>What went wrong</th><th>How I fixed it</th></tr>
+      <tr><td>Pages still said “Seen ✓” after a refresh</td><td>I tested it and asked for refresh to start fresh</td></tr>
+      <tr><td>Too much on one long page</td><td>Split it into pages, with “Next stop” buttons</td></tr>
+      <tr><td>The site stayed dark in Chrome</td><td>Found I was viewing a newer version, and fixed it there</td></tr>
+      <tr><td>Tier colours looked blurry and wrong</td><td>Changed them 3 times until all 4 were bright</td></tr>
+      <tr><td>Highlights sat too low under the words</td><td>Asked for them to line up exactly behind the words</td></tr>
+    </table>
+  </section>
+
+  <!-- ===== 10. Responsible AI ===== -->
+  <section class="slide">
+    <p class="eyebrow">Responsible AI</p>
+    <h2>How I use AI responsibly</h2>
+    <div class="grid resp">
+      <div class="card c-green"><h3>👀 A person checks</h3><p>I check every recipe before it goes on the site.</p></div>
+      <div class="card c-orange"><h3>🏷️ Honest labels</h3><p>Every recipe says it was made with AI.</p></div>
+      <div class="card c-pink"><h3>🧯 Safety first</h3><p>A reminder about allergies, knives and the stove.</p></div>
+      <div class="card c-sky"><h3>🔒 Privacy</h3><p>No real names, no tracking, nothing sent away.</p></div>
+      <div class="card c-green"><h3>🐢 For everyone</h3><p>Animations switch off with “reduce motion”.</p></div>
+      <div class="card c-orange"><h3>🧑‍⚖️ People decide</h3><p>AI gives ideas, but you choose what to cook.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 11. What I learned / What's next ===== -->
+  <section class="slide">
+    <div class="learn-wrap">
+      <div>
+        <p class="eyebrow">What I learned</p>
+        <h2>Three big lessons</h2>
+        <div class="lessons">
+          <div class="card c-orange"><h3>Good prompts matter</h3><p>Saying exactly what I want gives better answers.</p></div>
+          <div class="card c-pink"><h3>Test everything myself</h3><p>That's how I found the AI's mistakes.</p></div>
+          <div class="card c-green"><h3>A person stays in charge</h3><p>Even a good AI gets things wrong sometimes.</p></div>
+        </div>
+      </div>
+      <div class="next">
+        <p class="eyebrow">What's next</p>
+        <h3>Ideas to make 2ndServes real</h3>
+        <ul>
+          <li>A shared online database, so every phone sees the same food</li>
+          <li>Real shops in my neighbourhood</li>
+          <li>Working with a charity to give out the free meals</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 12. Thank you ===== -->
+  <section class="slide dark thanks">
+    <p class="eyebrow">Thank you!</p>
+    <h2>Together, we can give food a<br><span class="orange">second serve.</span></h2>
+    <p class="url">2ndserves.com</p>
+    <span class="chip">🙋 Questions?</span>
+  </section>
+
+</main>
+<p class="counter"></p>
+
+<script>
+  // ===== Moving between slides =====
+  const slides = [...document.querySelectorAll(".slide")];
+  const counter = document.querySelector(".counter");
+  let current = 0;
+  let hideTimer;
+
+  function show(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+    history.replaceState(null, "", "#" + (current + 1));
+    counter.textContent = `${current + 1} / ${slides.length}`;
+    counter.classList.remove("hide");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => counter.classList.add("hide"), 1500);
+  }
+
+  // Make the 1440 × 810 slide fit the window
+  function fit() {
+    const scale = Math.min(innerWidth / 1440, innerHeight / 810);
+    document.documentElement.style.setProperty("--scale", scale);
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(event.key)) show(current + 1);
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(event.key)) show(current - 1);
+    else if (event.key === "Home") show(0);
+    else if (event.key === "End") show(slides.length - 1);
+    else if (event.key === "f" || event.key === "F") {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen();
+    } else return;
+    event.preventDefault();
+  });
+  // Click: right side = next, left side = back
+  document.addEventListener("click", (event) => {
+    show(event.clientX > innerWidth / 3 ? current + 1 : current - 1);
+  });
+
+  addEventListener("resize", fit);
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
