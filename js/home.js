@@ -74,18 +74,26 @@
   }
 
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  let playing = false;
+
+  // Wait here while the tab is hidden or animations are switched off
+  async function waitUntilMoving() {
+    while (document.hidden || reduceMotion) await wait(500);
+  }
 
   async function playPhone() {
+    playing = true;
     while (true) {
       const foods = Store.listedFood().filter((food) => food.quantity > 0);
       if (foods.length === 0) return;
       showFood(foods[foodIndex % foods.length]);
       phone.classList.remove("is-changing");
       for (let step = 0; step <= 3; step++) {
+        await waitUntilMoving();
         setStep(step);
         await wait(step === 3 ? STEP_TIME * 1.6 : STEP_TIME);
-        while (document.hidden) await wait(500);   // pause while the tab isn't visible
       }
+      await waitUntilMoving();
       phone.classList.add("is-changing");   // fade out, then the next food
       await wait(450);
       foodIndex++;
@@ -95,9 +103,19 @@
   if (phone) {
     const first = Store.listedFood().find((food) => food.quantity > 0);
     if (first) showFood(first);
-    // "Reduce motion": show the finished story without moving
+    // Animations off: show the finished story without moving
     if (reduceMotion) setStep(3);
     else playPhone();
+
+    // The Animations button was pressed
+    document.addEventListener("motionchange", () => {
+      if (reduceMotion) {
+        phone.classList.remove("is-changing");
+        setStep(3);
+      } else if (!playing) {
+        playPhone();
+      }
+    });
   }
 
   // ===== Hero video (only if one is set in js/config.js) =====
@@ -136,6 +154,12 @@
       // People who turned on "reduce motion" see the first frame, and can press Play
       if (!reduceMotion) video.play().catch(() => showButton(false));
     }, { once: true });
+
+    // The Animations button also stops or starts the video
+    document.addEventListener("motionchange", () => {
+      if (reduceMotion) video.pause();
+      else video.play().catch(() => showButton(false));
+    });
 
     hero.prepend(video);
     hero.append(button);

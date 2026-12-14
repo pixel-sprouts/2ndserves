@@ -398,8 +398,68 @@ function watchReveal(elements) {
   });
 }
 
+// ===== Animations on / off =====
+// At first this follows the device's "reduce motion" setting.
+// The "Animations" button (in the side menu and at the bottom of every page)
+// switches them on or off, and the browser remembers the choice.
+const MOTION_KEY = "2ndserves-motion";
+
+function motionStartsOff() {
+  const saved = localStorage.getItem(MOTION_KEY);
+  if (saved) return saved === "off";
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+let reduceMotion = motionStartsOff();
+document.documentElement.classList.toggle("motion-off", reduceMotion);
+
+function setMotion(off) {
+  reduceMotion = off;
+  localStorage.setItem(MOTION_KEY, off ? "off" : "on");
+  document.documentElement.classList.toggle("motion-off", off);
+  showMotionButtons();
+  document.dispatchEvent(new Event("motionchange"));   // e.g. the phone on Home stops or starts
+  showToast(off ? "Animations are off" : "Animations are on");
+}
+
+// Make every Animations button say "on" or "off"
+function showMotionButtons() {
+  for (const button of document.querySelectorAll('[data-action="motion"]')) {
+    button.setAttribute("aria-pressed", String(!reduceMotion));
+    button.title = reduceMotion ? "Animations are off. Click to turn them on." : "Animations are on. Click to turn them off.";
+    const svg = button.querySelector("svg");
+    if (svg) svg.innerHTML = ICONS[reduceMotion ? "pause" : "sparkle"];
+    for (const text of button.querySelectorAll(".motion-state")) text.textContent = reduceMotion ? "off" : "on";
+  }
+}
+
+function motionMenuItemHTML() {
+  return `
+    <li>
+      <button class="side-item motion-item" type="button" data-action="motion">
+        ${icon("sparkle")}
+        <span class="side-label">
+          <span class="label-long">Animations: <span class="motion-state"></span></span><span class="label-short">Motion</span>
+        </span>
+      </button>
+    </li>`;
+}
+
+function addFooterMotionButton() {
+  const footer = document.querySelector(".site-footer");
+  if (!footer || footer.querySelector('[data-action="motion"]')) return;
+  footer.insertAdjacentHTML("beforeend", `
+    <button class="footer-motion" type="button" data-action="motion">
+      ${icon("sparkle", "ui-icon")} Animations: <span class="motion-state"></span>
+    </button>`);
+}
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest('[data-action="motion"]')) return;
+  setMotion(!reduceMotion);
+});
+
 // ===== Numbers that count up =====
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function formatStat(element, value) {
   const decimals = Number(element.dataset.decimals || 0);
@@ -583,10 +643,11 @@ function drawSideMenu({ title, views = [], pages = [], links = [], kind = "dashb
         <span class="side-label">${escapeHTML(title)}</span>
       </a>
       <ul class="side-list">${[...views, ...pages].map(sideItemHTML).join("")}</ul>
-      <ul class="side-list side-bottom">${links.map(sideItemHTML).join("")}</ul>
+      <ul class="side-list side-bottom">${motionMenuItemHTML()}${links.map(sideItemHTML).join("")}</ul>
     </nav>
   `);
   document.body.classList.add("has-side-menu");
+  showMotionButtons();
 
   // Log out button in the menu
   const logout = document.querySelector('.side-menu [data-action="logout"]');
@@ -705,6 +766,8 @@ setUpMenu();
 drawKeepExploring();
 drawAccountLinks();
 drawSiteMenu();
+addFooterMotionButton();
+showMotionButtons();
 fillIcons();
 setUpPasswordForm();
 Store.onChange(drawAccountLinks); // another tab changed a nickname, etc.

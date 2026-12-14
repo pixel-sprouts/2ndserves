@@ -108,10 +108,11 @@ explain what it does in one sentence.]`
 
 ## 10. Responsible AI (15 sec)
 
-> I try to use AI responsibly. A person checks every recipe, and every
-> recipe says it was made with AI.
-> There are safety reminders about allergies, knives and the stove.
-> No real names, no tracking. AI gives ideas, but **people decide**.
+> I try to use AI responsibly. First, a person checks: I read every recipe
+> before it goes on the site.
+> Second, honest labels: every recipe says it was made with AI.
+> Third, safety first: every recipe reminds you about allergies, knives and
+> the stove.
 
 ## 11. What I learned and what's next (20 sec)
 

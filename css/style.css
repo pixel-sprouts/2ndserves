@@ -1447,17 +1447,36 @@ main { animation: page-in 0.5s ease-out both; }
   font-size: 0.9rem;
 }
 
-/* ===== Respect "reduce motion" =====
-   Some people feel sick from moving things, so turn animations off for them. */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-  .highlight { background-size: 100% 0.3em; }
-  .js .reveal { opacity: 1; transform: none; }
+/* ===== Animations off =====
+   Some people feel sick from moving things. js/app.js puts "motion-off" on the
+   page when the device is set to "reduce motion", or when someone presses the
+   Animations button. Then everything stays still. */
+html.motion-off *, html.motion-off *::before, html.motion-off *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }
+html.motion-off .highlight { background-size: 100% 0.3em; }
+html.motion-off .reveal { opacity: 1; transform: none; }
+
+/* The Animations button at the bottom of every page */
+.footer-motion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.footer-motion:hover { border-color: var(--brand); color: var(--brand-dark); }
+.footer-motion .ui-icon { width: 18px; height: 18px; }
+.motion-state { font-weight: 800; }
 
 /* =====================================================================
    Web app parts: accounts, My impact, My shop, Admin, tiers
@@ -1791,7 +1810,7 @@ a.basket-button { text-decoration: none; }
 .demo-account-role { font-size: 0.75rem; color: var(--muted); }
 .demo-account-name { font-weight: 700; }
 .demo-account code { font-size: 0.8rem; color: var(--brand-dark); }
-@media (prefers-reduced-motion: reduce) { .demo-account { transition: none; } }
+
 
 /* ----- Buttons waiting for a second click ----- */
 .confirming { color: var(--pink) !important; font-weight: 700; }
@@ -1873,6 +1892,8 @@ body.has-side-menu { padding-left: 68px; }
   border-radius: 0 4px 4px 0;
   background: var(--brand);
 }
+/* The Animations button in the menu looks like the other menu items */
+button.side-item { width: 100%; border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
 .side-bottom .side-item[data-action="logout"]:hover { background: rgba(232, 87, 126, 0.1); color: var(--pink); }
 
 .side-icon {
@@ -2765,9 +2786,7 @@ mark.hl-sky   { --hl: rgba(42, 167, 201, 0.24); }
   .ticker-shop { display: none; }
 }
 
-/* ----- Reduce motion: keep everything still ----- */
-@media (prefers-reduced-motion: reduce) {
-  .ticker-window { overflow-x: auto; }
-  .hero h1 .highlight::after { transform: scaleX(1); }
-  .scroll-progress { display: none; }
-}
+/* ----- Animations off: keep everything still ----- */
+html.motion-off .ticker-window { overflow-x: auto; }
+html.motion-off .hero h1 .highlight::after { transform: scaleX(1); }
+html.motion-off .scroll-progress { display: none; }
