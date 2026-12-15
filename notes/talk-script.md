@@ -5,7 +5,7 @@ sentences into *your own words*. The judges want to hear how *you* think,
 and they will ask you questions about it afterwards.
 
 - It follows your slides (`notes/2ndServes-slides.pdf`), one part per slide.
-- The goal is **about 4½ minutes**. Time yourself with a stopwatch.
+- The goal is **about 4¾ minutes**. Time yourself with a stopwatch.
 - Lines marked *(cut if short on time)* can be dropped.
 - Words in `[square brackets]` are things to *do*, not to say.
 
@@ -80,7 +80,15 @@ Keys: **→** next, **←** back, **Space** pause, **Esc** stop.
 > And if I still have leftovers at home, Leftover Chef gives me ideas,
 > like **Crispy Croissant French Toast**.
 
-## 7. How I built it (20 sec)
+## 7. Where it started (15 sec)
+
+> This is where 2ndServes started: a poster I made in **Canva**, called
+> "Second Serve".
+> The poster said "a mobile app". Now it's a **real website** that works on
+> any phone, and the free meals for families really work: every 5 items
+> helps give one.
+
+## 8. How I built it (20 sec)
 
 > I built the whole website with **HTML, CSS and JavaScript**: every page,
 > button and animation.
@@ -92,7 +100,7 @@ Keys: **→** next, **←** back, **Space** pause, **Esc** stop.
 `[Optional: show one small piece of code you understand really well, and
 explain what it does in one sentence.]`
 
-## 8. How I used AI (30 sec)
+## 9. How I used AI (30 sec)
 
 > I used **Claude**, an AI by Anthropic, to help me plan, write and explain
 > the code.
@@ -102,7 +110,7 @@ explain what it does in one sentence.]`
 > families in Singapore"* and to keep the recipes safe for kids.
 > It wrote 11 recipes, and **I checked every one** before adding it.
 
-## 9. Challenges (20 sec)
+## 10. Challenges (20 sec)
 
 > Not everything worked the first time.
 > The tier colours looked blurry, so I changed them three times until all
@@ -111,7 +119,7 @@ explain what it does in one sentence.]`
 > version and fixed it there. *(cut if short on time)*
 > Testing everything myself is how I found these problems.
 
-## 10. Responsible AI (15 sec)
+## 11. Responsible AI (15 sec)
 
 > I try to use AI responsibly. First, a person checks: I read every recipe
 > before it goes on the site.
@@ -119,7 +127,7 @@ explain what it does in one sentence.]`
 > Third, safety first: every recipe reminds you about allergies, knives and
 > the stove.
 
-## 11. What I learned and what's next (20 sec)
+## 12. What I learned and what's next (20 sec)
 
 > I learned three big lessons: good prompts matter, test everything
 > yourself, and a person stays in charge, because even good AI gets things
@@ -128,7 +136,7 @@ explain what it does in one sentence.]`
 > food, then try it with real shops in my neighbourhood, and work with a
 > charity to give out the free meals.
 
-## 12. Thank you (5 sec)
+## 13. Thank you (5 sec)
 
 > Together, we can give food a second serve. Thank you!
 > Do you have any questions?

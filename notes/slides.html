@@ -151,6 +151,17 @@
   .step { display: grid; grid-template-columns: 30px 1fr; gap: 20px; align-items: center; background: var(--dark-card); border-radius: 14px; padding: 22px 26px; font-size: 22px; color: #e8ece9; line-height: 1.45; }
   .step b { color: var(--accent); font-size: 30px; font-weight: 800; }
 
+  /* ===== Where it started (the Canva poster) ===== */
+  .start-wrap { display: grid; grid-template-columns: 790px 1fr; gap: 54px; align-items: center; }
+  .poster { display: block; width: 100%; border-radius: 16px; box-shadow: 0 18px 44px rgba(31, 42, 36, 0.18); transform: rotate(-1.5deg); }
+  .poster-note { margin-top: 22px; font-size: 18px; color: var(--muted); text-align: center; }
+  .start-wrap h2 { font-size: 50px; margin-bottom: 28px; }
+  .became { display: grid; gap: 16px; }
+  .became .card { padding: 20px 24px; }
+  .became .card p { font-size: 20px; }
+  .became .from { display: block; font-size: 17px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .became .to { font-size: 24px; font-weight: 700; color: var(--text); line-height: 1.35; }
+
   /* ===== 7. Tools ===== */
   .tools { display: grid; grid-template-columns: 400px 1fr; gap: 22px 26px; align-items: center; }
   .pill { border-radius: 999px; padding: 13px 20px; text-align: center; font-size: 22px; font-weight: 700; }
@@ -344,7 +355,26 @@
     </div>
   </section>
 
-  <!-- ===== 7. How I built it ===== -->
+  <!-- ===== 7. Where it started ===== -->
+  <section class="slide">
+    <div class="start-wrap">
+      <div>
+        <img class="poster" src="canva-poster.jpg" alt="My first Second Serve poster, made in Canva">
+        <p class="poster-note">My first idea: a poster I designed in Canva</p>
+      </div>
+      <div>
+        <p class="eyebrow">Where it started</p>
+        <h2>From a poster to a <span class="hl">real website</span></h2>
+        <div class="became">
+          <div class="card c-pink"><span class="from">Poster: “Second Serve”</span><p class="to">➜ became <strong>2ndServes</strong>, same idea</p></div>
+          <div class="card c-sky"><span class="from">Poster: “A mobile app”</span><p class="to">➜ a website that works on any phone</p></div>
+          <div class="card c-orange"><span class="from">Poster: “Free meals for families”</span><p class="to">➜ every 5 items helps give a free meal</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. How I built it ===== -->
   <section class="slide">
     <p class="eyebrow">How I built it</p>
     <h2>My tools</h2>
@@ -357,7 +387,7 @@
     </div>
   </section>
 
-  <!-- ===== 8. How I used AI ===== -->
+  <!-- ===== 9. How I used AI ===== -->
   <section class="slide">
     <p class="eyebrow">How I used AI</p>
     <h2>AI helped, but I stayed in charge</h2>
@@ -378,7 +408,7 @@
     </div>
   </section>
 
-  <!-- ===== 9. Challenges ===== -->
+  <!-- ===== 10. Challenges ===== -->
   <section class="slide">
     <p class="eyebrow">Challenges</p>
     <h2>Problems I found, and how I fixed them</h2>
@@ -392,7 +422,7 @@
     </table>
   </section>
 
-  <!-- ===== 10. Responsible AI ===== -->
+  <!-- ===== 11. Responsible AI ===== -->
   <section class="slide">
     <p class="eyebrow">Responsible AI</p>
     <h2>How I use AI responsibly</h2>
@@ -403,7 +433,7 @@
     </div>
   </section>
 
-  <!-- ===== 11. What I learned / What's next ===== -->
+  <!-- ===== 12. What I learned / What's next ===== -->
   <section class="slide">
     <div class="learn-wrap">
       <div>
@@ -427,7 +457,7 @@
     </div>
   </section>
 
-  <!-- ===== 12. Thank you ===== -->
+  <!-- ===== 13. Thank you ===== -->
   <section class="slide dark thanks">
     <p class="eyebrow">Thank you!</p>
     <h2>Together, we can give food a<br><span class="orange">second serve.</span></h2>
