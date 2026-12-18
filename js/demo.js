@@ -31,6 +31,7 @@
   //  page   : which page (and part of it) to show
   //  as     : who is logged in (null = a guest)
   //  target : what to light up (a CSS selector)
+  //  badge  : true to also light up the pink number in the side menu
   //  action : what the tour does on this step, like a visitor would
   const STEPS = [
     {
@@ -73,7 +74,8 @@
     {
       page: "shop.html#pickups", as: "bakertan", target: ".pickup-list .res-item",
       title: "🏪 The shop sees who's coming",
-      text: "Back at the bakery, a pink number on Pickups shows someone is on the way.",
+      text: "Back at the bakery, the pink number on Pickups in the menu shows someone is on the way.",
+      badge: true, // light up the pink number in the side menu too
     },
     {
       page: "shop.html#pickups", as: "bakertan", target: '[data-panel="pickups"]',
@@ -345,6 +347,8 @@
     pauseButton.textContent = now.last ? "↻ Play again" : state.playing ? "❚❚ Pause" : "▶ Play";
     card.classList.toggle("is-paused", !state.playing);
     card.classList.toggle("is-last", Boolean(now.last));
+    // Steps with "badge" also light up the pink number in the menu
+    document.documentElement.classList.toggle("tour-badge", Boolean(now.badge));
     card.querySelector(".tour-bar-fill").style.width = `${((state.step + 1) / STEPS.length) * 100}%`;
   }
 
