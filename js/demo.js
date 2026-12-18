@@ -139,14 +139,15 @@
       try { backup.data = localStorage.getItem(DATA_KEY); } catch { /* blocked */ }
       try { backup.user = sessionStorage.getItem(USER_KEY); } catch { /* blocked */ }
     }
-    writeState({ step: 0, done: -1, playing: true, backup });
+    writeState({ step: 0, done: -1, playing: true, moving: true, backup });
     // Fresh demo data, so the tour looks the same every time
     try { localStorage.removeItem(DATA_KEY); } catch { /* blocked */ }
     Store.logOut();
     location.href = "index.html";
   }
 
-  function stopDemo() {
+  // Put the visitor's own data and login back, and forget the tour
+  function endTour() {
     const state = readState();
     try { sessionStorage.removeItem(STATE_KEY); } catch { /* blocked */ }
     if (state?.backup) {
@@ -159,6 +160,10 @@
         else sessionStorage.removeItem(USER_KEY);
       } catch { /* blocked */ }
     }
+  }
+
+  function stopDemo() {
+    endTour();
     location.href = "index.html";
   }
 
@@ -178,6 +183,18 @@
 
   const state = readState();
   if (!state) return; // no tour playing: nothing more to do
+
+  // The tour changes pages by itself. If the visitor opened a page on their
+  // own instead (Home, the menu, a link), the tour ends and they stay there.
+  if (!state.moving && currentFile() !== STEPS[state.step].page.split("#")[0]) {
+    endTour();
+    location.reload(); // show the page with the visitor's own data and login
+    return;
+  }
+  if (state.moving) {
+    state.moving = false;
+    writeState(state);
+  }
 
   // ===== Things the tour does, like a visitor would =====
 
@@ -267,6 +284,8 @@
       else Store.logOut();
     }
     if (!rightPerson || currentFile() !== file) {
+      state.moving = true;
+      writeState(state);
       location.href = step.page;
       return false;
     }
